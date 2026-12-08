@@ -1,1708 +1,755 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sumair Ali — Full-Stack Software Developer &amp; Distributed Systems Architect</title>
-  <meta name="description" content="Principal-grade portfolio of Sumair Ali — Full-Stack Software Developer & Distributed Systems Architect. Creator of RABTA AI Vehicle Communication Platform and A.S. Lubricant Enterprise ERP." />
-
-  <!-- Tailwind CSS -->
+  <title>Sumair Ali — Software Engineer & Technology Enthusiast</title>
+  <meta name="description" content="Personal website and engineering portfolio of Sumair Ali — Software Engineer building full-stack applications, business ERP systems, and practical AI solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            canvas: '#050507',
-            surface: '#0b0c10',
-            surfaceElevated: '#11131a',
+            base: '#0A0D12',
+            surface: '#11161F',
+            elevated: '#171E2B',
+            border: '#222C3D',
+            accent: '#38BDF8',
+            accentDim: 'rgba(56, 189, 248, 0.12)',
           }
         }
       }
     }
   </script>
-
   <style>
-    :root {
-      --bg-canvas: #050507;
-      --border-hairline: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(34, 211, 238, 0.35);
-    }
-
     body {
-      background-color: var(--bg-canvas);
-      color: #f4f4f6;
-      overflow-x: hidden;
+      background-color: #0A0D12;
+      color: #E2E8F0;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
-
-    /* Subtle Linear/Vercel Precision Mesh & Dot Matrix */
-    .precision-bg {
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.12), transparent),
-        radial-gradient(ellipse 60% 45% at 85% 10%, rgba(6, 182, 212, 0.10), transparent),
-        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px;
+    .subtle-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
-
-    /* Mouse-Tracking Spotlight Bento Card (Stripe / Linear Style) */
-    .spotlight-card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(17, 19, 26, 0.85) 0%, rgba(10, 11, 15, 0.92) 100%);
-      border: 1px solid var(--border-hairline);
-      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
+    .card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
-
-    .spotlight-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: radial-gradient(
-        520px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-        rgba(34, 211, 238, 0.28),
-        rgba(16, 185, 129, 0.12) 40%,
-        transparent 80%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background-color: #141B26;
     }
-
-    .spotlight-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-        rgba(34, 211, 238, 0.055),
-        transparent 70%
-      );
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .spotlight-card:hover::before,
-    .spotlight-card:hover::after {
-      opacity: 1;
-    }
-
-    .spotlight-card:hover {
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-
-    /* Hairline Divider */
-    .hairline-b {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .hairline-t {
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    /* Crisp Gradient Text */
-    .headline-gradient {
-      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 55%, #67e8f9 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Animated Data Packet Flow */
-    @keyframes packetFlow {
-      0% { stroke-dashoffset: 36; }
-      100% { stroke-dashoffset: 0; }
-    }
-    .animate-packet {
-      stroke-dasharray: 6 6;
-      animation: packetFlow 1.4s linear infinite;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #050507;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272a;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #06b6d4;
+    dialog::backdrop {
+      background: rgba(5, 8, 13, 0.82);
+      backdrop-filter: blur(6px);
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyan-500/25 selection:text-cyan-200 precision-bg">
+<body class="antialiased selection:bg-sky-400/20 selection:text-sky-300">
 
-  <!-- Toast Feedback Banner -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="flex items-center gap-3 bg-[#11131a]/95 border border-white/15 text-zinc-100 px-4 py-3 rounded-xl shadow-2xl backdrop-blur-xl">
-      <div class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-        <i data-lucide="check" class="w-4 h-4"></i>
-      </div>
-      <div>
-        <p id="toast-title" class="text-xs font-semibold text-white">Action Completed</p>
-        <p id="toast-message" class="text-[11px] font-mono text-zinc-400">Ready.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- FLOATING GLASSMORPHIC COMMAND BAR -->
-  <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#050507]/80 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      
-      <!-- Identity Monogram & Status -->
-      <div class="flex items-center gap-4">
-        <a href="#top" class="flex items-center gap-3 group">
-          <div class="relative w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400/60 via-white/20 to-emerald-400/60 group-hover:from-cyan-400 group-hover:to-emerald-400 transition shrink-0">
-            <img src="profile.jpg" alt="Sumair Ali" class="w-full h-full object-cover object-top rounded-full bg-[#0b0c10]" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
-            <div class="hidden w-full h-full rounded-full bg-[#0b0c10] items-center justify-center font-mono font-bold text-xs text-white">
-              SA
-            </div>
-            <span class="absolute bottom-0 right-0 flex h-3 w-3" title="Available for Projects">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-[#050507]"></span>
-            </span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-semibold text-sm tracking-tight text-white leading-none">Sumair Ali</span>
-            <span class="font-mono text-[10px] text-emerald-400 mt-1">Available for Projects</span>
-          </div>
-        </a>
-
-        <!-- Live Availability Status Pill -->
-        <div class="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/[0.07] border border-emerald-500/20 text-[11px] font-mono text-emerald-300">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-          </span>
-          <span>ENTERPRISE SYSTEMS &amp; GLOBAL ROLES • SUKKUR, PK</span>
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-border/80 bg-base/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full overflow-hidden border border-border bg-elevated flex items-center justify-center shrink-0">
+          <img src="profile.jpg" alt="Sumair Ali" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="hidden text-xs font-mono font-semibold text-sky-400">SA</span>
         </div>
-      </div>
+        <div>
+          <span class="block text-sm font-semibold text-white tracking-tight group-hover:text-sky-400 transition-colors">Sumair Ali</span>
+          <span class="block text-[11px] text-slate-400">Software Engineer</span>
+        </div>
+      </a>
 
-      <!-- Center Nav Links -->
-      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-zinc-400">
-        <a href="#systems" class="hover:text-white transition">Case Studies</a>
-        <a href="#capabilities" class="hover:text-white transition">Stack &amp; Infra</a>
-        <a href="#experience" class="hover:text-white transition">Experience</a>
-        <a href="#scoper" class="hover:text-white transition">Project Scoper</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-400">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-white transition-colors">Journey</a>
+        <a href="#writing" class="hover:text-white transition-colors">Build Logs</a>
       </nav>
 
-      <!-- Right Controls: Command Palette Trigger + Hire CTA -->
-      <div class="flex items-center gap-2.5">
-        <button onclick="openCommandPalette()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono text-zinc-300 transition" title="Open Command Palette">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-400"></i>
-          <span class="hidden sm:inline">Command</span>
-          <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-black/60 border border-white/10 text-zinc-400">⌘K</kbd>
-        </button>
-
-        <a href="#scoper" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white text-black hover:bg-cyan-300 font-semibold text-xs transition shadow-sm">
-          <span>Initiate Build</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-slate-950 text-xs sm:text-sm font-semibold hover:bg-sky-300 transition-colors">
+          Let's Connect
         </a>
       </div>
     </div>
   </header>
 
-  <main id="top" class="relative z-10">
+  <main id="top" class="subtle-grid">
 
-    <!-- 1. EXECUTIVE HERO SECTION -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 lg:pt-18 lg:pb-24">
-      
-      <!-- Audience Perspective Switcher Bar -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-5 hairline-b">
-        <div class="flex items-center gap-2 text-xs font-mono text-zinc-400">
-          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-cyan-400"></i>
-          <span>VIEW PERSPECTIVE:</span>
-        </div>
-
-        <div class="inline-flex p-1 rounded-xl bg-[#0c0e14] border border-white/10 w-fit" role="tablist" aria-label="Audience View Mode">
-          <button id="mode-tech-btn" onclick="setAudienceMode('tech')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-2 bg-white/10 text-white shadow-sm">
-            <i data-lucide="cpu" class="w-3.5 h-3.5 text-cyan-400"></i>
-            <span>Recruiter / Technical Deep-Dive</span>
-          </button>
-          <button id="mode-client-btn" onclick="setAudienceMode('client')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-2 text-zinc-400 hover:text-white">
-            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>Business Client / ROI Mode</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
-        <!-- Left Executive Pitch -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-cyan-300">
-            <span>PRINCIPAL-GRADE FULL-STACK &amp; SYSTEMS ENGINEERING</span>
+    <!-- 01. HERO — WHO I AM -->
+    <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border text-xs font-mono text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Sukkur, Pakistan • Open to Software Roles &amp; Builds</span>
           </div>
 
           <div class="space-y-3">
-            <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight headline-gradient leading-[1.08]">
+            <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-bold text-white tracking-tight leading-[1.12]">
               Sumair Ali
             </h1>
-            <h2 class="text-xl sm:text-2xl font-semibold text-zinc-200 tracking-tight">
-              Full-Stack Software Developer &amp; Distributed Systems Architect
-            </h2>
+            <p class="text-xl sm:text-2xl font-medium text-sky-400">
+              Software Engineer &amp; Technology Enthusiast
+            </p>
           </div>
 
-          <!-- Dynamic Audience-Adaptive Summary -->
-          <p id="hero-summary" class="text-zinc-400 text-base sm:text-[17px] leading-relaxed max-w-2xl">
-            Architecting low-latency mobile platforms, real-time WebSocket brokers, AI computer-vision pipelines, and production enterprise ERP systems—backed by hands-on telecom infrastructure and 99%+ SLA network reliability.
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Building software, exploring AI, and solving real-world operational problems through technology. Focused on practical full-stack applications, business automation, and clean system design.
           </p>
 
-          <!-- Dynamic Key Metrics Strip -->
-          <div id="hero-metrics" class="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
-            <div class="spotlight-card rounded-xl p-3.5 sm:p-4">
-              <div class="font-mono text-[11px] text-zinc-400 uppercase" data-tech="SYSTEMS DEPLOYED" data-client="PRODUCTION SYSTEMS">SYSTEMS DEPLOYED</div>
-              <div class="text-lg sm:text-xl font-bold text-white mt-1" data-tech="3 Production Suites" data-client="100% Live &amp; Active">3 Production Suites</div>
-              <div class="text-[11px] font-mono text-cyan-400 mt-0.5" data-tech="AI • ERP • Telecom" data-client="Zero Paperwork">AI • ERP • Telecom</div>
-            </div>
-            <div class="spotlight-card rounded-xl p-3.5 sm:p-4">
-              <div class="font-mono text-[11px] text-zinc-400 uppercase" data-tech="NETWORK SLA BENCHMARK" data-client="SYSTEM RELIABILITY">NETWORK SLA BENCHMARK</div>
-              <div class="text-lg sm:text-xl font-bold text-white mt-1" data-tech="99.4% Field Uptime" data-client="24/7 Uptime Ready">99.4% Field Uptime</div>
-              <div class="text-[11px] font-mono text-emerald-400 mt-0.5" data-tech="Deodar / Jazz Ops" data-client="Enterprise Grade">Deodar / Jazz Ops</div>
-            </div>
-            <div class="spotlight-card rounded-xl p-3.5 sm:p-4">
-              <div class="font-mono text-[11px] text-zinc-400 uppercase" data-tech="CORE STACK" data-client="DELIVERY SPEED">CORE STACK</div>
-              <div class="text-lg sm:text-xl font-bold text-white mt-1" data-tech="Python • RN • SQL" data-client="Rapid MVP to Scale">Python • RN • SQL</div>
-              <div class="text-[11px] font-mono text-amber-400 mt-0.5" data-tech="WebSockets &amp; AI LPR" data-client="End-to-End Build">WebSockets &amp; AI LPR</div>
-            </div>
+          <!-- Core Brand Pillars -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1.5 rounded-md bg-surface border border-border text-xs font-mono text-slate-300">01. Software Engineering</span>
+            <span class="px-3 py-1.5 rounded-md bg-surface border border-border text-xs font-mono text-slate-300">02. Business Problem-Solving</span>
+            <span class="px-3 py-1.5 rounded-md bg-surface border border-border text-xs font-mono text-slate-300">03. AI &amp; Automation</span>
           </div>
 
           <!-- Primary CTAs -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#systems" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-black hover:bg-cyan-300 font-semibold text-sm transition shadow-lg shadow-white/5">
-              <i data-lucide="layers" class="w-4 h-4"></i>
-              <span>Inspect Production Systems</span>
+          <div class="flex flex-wrap items-center gap-3.5 pt-3">
+            <a href="#projects" class="px-5 py-2.5 rounded-lg bg-white text-slate-950 text-sm font-semibold hover:bg-slate-200 transition-colors">
+              Explore My Work
             </a>
-            <a href="#scoper" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/15 text-white font-semibold text-sm transition">
-              <i data-lucide="terminal" class="w-4 h-4 text-emerald-400"></i>
-              <span>Scope a Custom Software Build</span>
+            <a href="#about" class="px-5 py-2.5 rounded-lg bg-surface border border-border text-slate-200 text-sm font-medium hover:border-slate-500 hover:text-white transition-colors">
+              My Story
             </a>
-            <button onclick="openCommandPalette()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-zinc-400 hover:text-white font-mono text-xs transition">
-              <span>Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">⌘K</kbd> for Quick Actions</span>
-            </button>
+            <a href="https://github.com/sumairali077-dotcom" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg text-slate-400 hover:text-white text-sm font-mono transition-colors">
+              GitHub ↗
+            </a>
           </div>
         </div>
 
-        <!-- Right Interactive Live System Telemetry & Architecture Preview Card -->
-        <div class="lg:col-span-5">
-          <div class="spotlight-card rounded-2xl border border-white/10 shadow-2xl">
-            <!-- Telemetry Header -->
-            <div class="px-4 py-3 hairline-b bg-white/[0.02] flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span class="font-mono text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">Live System Telemetry</span>
+        <!-- Portrait Card -->
+        <div class="lg:col-span-4 flex justify-start lg:justify-end">
+          <div class="w-full max-w-[280px] rounded-2xl bg-surface border border-border p-3 shadow-xl">
+            <div class="aspect-[4/5] rounded-xl overflow-hidden bg-elevated border border-border/60 flex items-center justify-center">
+              <img src="profile.jpg" alt="Sumair Ali portrait" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden flex-col items-center justify-center text-center p-6">
+                <span class="text-3xl font-mono font-bold text-sky-400">SA</span>
+                <span class="text-xs text-slate-400 mt-2">Sumair Ali</span>
               </div>
-              <span class="font-mono text-[10px] text-zinc-500">NODE: PK-SUK-01</span>
             </div>
-
-            <!-- System Switcher Tabs -->
-            <div class="grid grid-cols-3 p-1.5 gap-1 bg-black/40 hairline-b font-mono text-[11px]">
-              <button onclick="switchTelemetry('rabta')" id="tel-tab-rabta" class="tel-tab py-2 px-2 rounded-lg bg-white/10 text-cyan-300 font-semibold transition truncate">
-                01. RABTA Engine
-              </button>
-              <button onclick="switchTelemetry('erp')" id="tel-tab-erp" class="tel-tab py-2 px-2 rounded-lg text-zinc-400 hover:text-white transition truncate">
-                02. A.S. ERP
-              </button>
-              <button onclick="switchTelemetry('sla')" id="tel-tab-sla" class="tel-tab py-2 px-2 rounded-lg text-zinc-400 hover:text-white transition truncate">
-                03. Telecom SLA
-              </button>
-            </div>
-
-            <!-- Telemetry Body -->
-            <div id="telemetry-body" class="p-5 space-y-4">
-              <!-- Populated dynamically by JS -->
-            </div>
-
-            <!-- Telemetry Footer Action -->
-            <div class="px-5 py-3 hairline-t bg-white/[0.015] flex items-center justify-between">
-              <span id="telemetry-status-text" class="font-mono text-[11px] text-emerald-400">● Zero-Knowledge Relay Active</span>
-              <button id="telemetry-arch-btn" onclick="openArchitectureModal('rabta')" class="font-mono text-xs text-cyan-300 hover:text-white flex items-center gap-1 transition">
-                <span>Architecture Graph</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </button>
+            <div class="pt-3 px-1 flex items-center justify-between text-xs text-slate-400 font-mono">
+              <span>BS IT • Final Year</span>
+              <span class="text-sky-400">SALU Khairpur</span>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- 2. BENTO-GRID FLAGSHIP ENGINEERING CASE STUDIES -->
-    <section id="systems" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 hairline-t">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400 block mb-2">// 01 — PRODUCTION CASE STUDIES</span>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Engineered Systems &amp; Field Deployments</h2>
+    <div class="border-t border-border/70"></div>
+
+    <!-- 02. ABOUT ME — MY STORY -->
+    <section id="about" class="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 space-y-2">
+          <p class="text-xs font-mono uppercase tracking-wider text-sky-400">02 / About Me</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">My Story</h2>
+          <p class="text-sm text-slate-400">From field infrastructure and distribution operations to building software.</p>
         </div>
-        <p class="text-zinc-400 text-sm max-w-md">
-          Interactive simulations and architectural blueprints of production software and telecom operations built end-to-end.
-        </p>
-      </div>
 
-      <div class="grid lg:grid-cols-12 gap-6">
-        
-        <!-- CASE STUDY 01: RABTA (Full-Width Featured Bento Card) -->
-        <div class="lg:col-span-12 spotlight-card rounded-2xl p-6 sm:p-8">
-          <div class="grid lg:grid-cols-12 gap-8 items-center">
-            
-            <!-- Left Engineering Narrative -->
-            <div class="lg:col-span-6 space-y-5">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 font-mono text-[11px] font-semibold text-cyan-300">
-                  CASE STUDY 01 • FLAGSHIP AI + MOBILE
-                </span>
-                <span class="font-mono text-xs text-zinc-500">Zero-PII Identity Masking</span>
-              </div>
+        <div class="lg:col-span-8 space-y-4 text-slate-300 leading-relaxed text-[15px] sm:text-base">
+          <p>
+            My path into software engineering started on the ground rather than behind a desk. Working in telecom field operations and managing commercial distribution taught me how real businesses run—and where manual spreadsheets, delayed reporting, and disconnected communication slow teams down.
+          </p>
+          <p>
+            While completing my <strong class="text-white font-medium">Bachelor of Science in Information Technology (BS IT)</strong> at Shah Abdul Latif University, Khairpur, I began turning those operational bottlenecks into working software. I built a custom ERP, inventory ledger, and automated WhatsApp invoicing system for our lubricants distribution operations in Sukkur, and I am currently developing <strong class="text-white font-medium">RABTA</strong>, an AI-assisted vehicle communication platform for my Final Year Project.
+          </p>
+          <p>
+            Today, I focus on full-stack web and mobile development, backend API design, and practical AI integrations—building software that is reliable, understandable, and genuinely useful to the people operating it.
+          </p>
 
-              <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                RABTA — Privacy-First Anonymous Vehicle Communication &amp; AI LPR Platform
-              </h3>
-
-              <p class="text-zinc-300 text-sm sm:text-base leading-relaxed" data-tech="Engineered an end-to-end encrypted communication bridge allowing vehicle owners to initiate real-time VoIP/chat alerts via AI License Plate Recognition (LPR) or dynamic QR stickers—using cryptographic session tokens so personal phone numbers are never exposed." data-client="Solves double-parking, roadside emergencies, and vehicle alerts without compromising owner privacy. Anyone can scan a vehicle's QR code or license plate to call or message the owner immediately while keeping both phone numbers 100% private.">
-                Engineered an end-to-end encrypted communication bridge allowing vehicle owners to initiate real-time VoIP/chat alerts via AI License Plate Recognition (LPR) or dynamic QR stickers—using cryptographic session tokens so personal phone numbers are never exposed.
-              </p>
-
-              <!-- Tech Stack Chips -->
-              <div class="flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-zinc-300">FastAPI (Python)</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-zinc-300">React Native (Expo)</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-zinc-300">WebSockets</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-zinc-300">AI License Plate Recognition</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-zinc-300">Cryptographic Hashing</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-zinc-300">QR Engine</span>
-              </div>
-
-              <div class="pt-2 flex flex-wrap gap-3">
-                <button onclick="openArchitectureModal('rabta')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 font-semibold text-xs sm:text-sm transition">
-                  <i data-lucide="git-fork" class="w-4 h-4"></i>
-                  <span>Inspect System Architecture</span>
-                </button>
-              </div>
+          <!-- 3 Principles Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-xl bg-surface border border-border">
+              <div class="text-xs font-mono text-sky-400 mb-1">Engineering</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Designing clean APIs, relational schemas, and responsive mobile/web interfaces.</p>
             </div>
-
-            <!-- Right Interactive Live Flow Simulator -->
-            <div class="lg:col-span-6 bg-[#07080c] border border-white/10 rounded-xl p-5 space-y-4">
-              <div class="flex items-center justify-between hairline-b pb-3">
-                <div>
-                  <span class="font-mono text-[11px] text-cyan-400 uppercase block">Interactive Protocol Simulator</span>
-                  <span class="text-xs text-zinc-400">Test zero-knowledge vehicle lookup &amp; encrypted routing</span>
-                </div>
-                <button id="rabta-sim-btn" onclick="runRabtaSimulation()" class="px-3.5 py-2 rounded-lg bg-white text-black hover:bg-cyan-300 font-mono font-bold text-xs flex items-center gap-1.5 transition shrink-0">
-                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
-                  <span>Simulate Plate Scan / QR</span>
-                </button>
-              </div>
-
-              <!-- Visual 4-Step Pipeline -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-                <div id="rabta-step-1" class="p-3 rounded-lg bg-white/[0.03] border border-white/10 transition-all">
-                  <div class="font-mono text-[10px] text-zinc-500">STEP 01</div>
-                  <div class="text-xs font-semibold text-white mt-1">LPR / QR Trigger</div>
-                  <div id="rabta-step-1-sub" class="font-mono text-[10px] text-zinc-400 mt-1">Idle</div>
-                </div>
-                <div id="rabta-step-2" class="p-3 rounded-lg bg-white/[0.03] border border-white/10 transition-all">
-                  <div class="font-mono text-[10px] text-zinc-500">STEP 02</div>
-                  <div class="text-xs font-semibold text-white mt-1">SHA-256 Token</div>
-                  <div id="rabta-step-2-sub" class="font-mono text-[10px] text-zinc-400 mt-1">Awaiting</div>
-                </div>
-                <div id="rabta-step-3" class="p-3 rounded-lg bg-white/[0.03] border border-white/10 transition-all">
-                  <div class="font-mono text-[10px] text-zinc-500">STEP 03</div>
-                  <div class="text-xs font-semibold text-white mt-1">WS Socket Relay</div>
-                  <div id="rabta-step-3-sub" class="font-mono text-[10px] text-zinc-400 mt-1">Standby</div>
-                </div>
-                <div id="rabta-step-4" class="p-3 rounded-lg bg-white/[0.03] border border-white/10 transition-all">
-                  <div class="font-mono text-[10px] text-zinc-500">STEP 04</div>
-                  <div class="text-xs font-semibold text-white mt-1">Masked Alert</div>
-                  <div id="rabta-step-4-sub" class="font-mono text-[10px] text-zinc-400 mt-1">0 PII Leaked</div>
-                </div>
-              </div>
-
-              <!-- Live Cryptographic Trace Log -->
-              <div id="rabta-log" class="p-3.5 rounded-lg bg-black/70 border border-white/[0.06] font-mono text-[11px] text-zinc-400 space-y-1 min-h-[84px]">
-                <div class="text-zinc-500">// Click "Simulate Plate Scan / QR" to trace an anonymous session...</div>
-                <div>[READY] Identity vault locked. Phone numbers isolated from edge clients.</div>
-              </div>
+            <div class="p-4 rounded-xl bg-surface border border-border">
+              <div class="text-xs font-mono text-sky-400 mb-1">Problem-Solving</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Translating real inventory, billing, and field workflows into automated tools.</p>
             </div>
-
+            <div class="p-4 rounded-xl bg-surface border border-border">
+              <div class="text-xs font-mono text-sky-400 mb-1">Innovation</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Experimenting with computer vision, real-time sockets, and AI-assisted workflows.</p>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- CASE STUDY 02: A.S. LUBRICANT & CAPRA ERP SUITE (7 Cols) -->
-        <div class="lg:col-span-7 spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 font-mono text-[11px] font-semibold text-emerald-300">
-                CASE STUDY 02 • PRODUCTION ENTERPRISE ERP
+    <div class="border-t border-border/70"></div>
+
+    <!-- 03. FEATURED PROJECTS -->
+    <section id="projects" class="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div class="space-y-2">
+          <p class="text-xs font-mono uppercase tracking-wider text-sky-400">03 / Featured Projects</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Selected Engineering Work</h2>
+          <p class="text-sm text-slate-400 max-w-xl">
+            A transparent look at what I have built, what is running in production, and what is currently in active development.
+          </p>
+        </div>
+        <button onclick="openScoper()" class="self-start sm:self-auto px-3.5 py-2 rounded-lg bg-surface border border-border text-xs font-mono text-slate-300 hover:border-sky-400 hover:text-white transition-colors">
+          Have a project idea? Scope it →
+        </button>
+      </div>
+
+      <div class="space-y-8">
+
+        <!-- Project 1: RABTA -->
+        <article class="rounded-2xl bg-surface border border-border p-6 sm:p-8 card-hover">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-amber-400/10 text-amber-300 border border-amber-400/25">
+                Active Development • Final Year Project
               </span>
-              <span class="font-mono text-xs text-emerald-400">Deployed 05/2026 – Present</span>
+              <span class="text-xs font-mono text-slate-400">Mobile + AI + Real-Time</span>
             </div>
-
-            <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              A.S. Lubricant &amp; CAPRA Lubricants — Custom ERP, Inventory &amp; Automated WhatsApp Billing Suite
-            </h3>
-
-            <p class="text-zinc-300 text-sm leading-relaxed" data-tech="Architected and deployed a relational inventory, party-ledger, and automated billing platform for automotive lubricant distribution in Sukkur. Eliminated manual ledger reconciliation errors via atomic transaction tracking, credit-limit triggers, and structured WhatsApp receipt dispatch." data-client="Replaced manual paper registers with a single automated system for A.S. Lubricant & CAPRA Lubricants. Tracks every carton in stock, calculates dealer credit balances automatically, and sends instant digital invoices on WhatsApp.">
-              Architected and deployed a relational inventory, party-ledger, and automated billing platform for automotive lubricant distribution in Sukkur. Eliminated manual ledger reconciliation errors via atomic transaction tracking, credit-limit triggers, and structured WhatsApp receipt dispatch.
-            </p>
-
-            <!-- Interactive Ledger & Automated WhatsApp Receipt Preview Toggle -->
-            <div class="bg-[#07080c] border border-white/10 rounded-xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] text-zinc-400 uppercase">Interactive Impact &amp; Output Preview</span>
-                <div class="inline-flex rounded-lg bg-white/[0.04] p-0.5 border border-white/10 font-mono text-[11px]">
-                  <button onclick="switchErpPreview('impact')" id="erp-btn-impact" class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold transition">Before vs After</button>
-                  <button onclick="switchErpPreview('receipt')" id="erp-btn-receipt" class="px-2.5 py-1 rounded-md text-zinc-400 hover:text-white transition">WhatsApp Receipt</button>
-                </div>
-              </div>
-
-              <!-- View A: Problem -> Solution -> ROI -->
-              <div id="erp-view-impact" class="grid sm:grid-cols-3 gap-2.5 text-xs">
-                <div class="p-3 rounded-lg bg-rose-500/[0.06] border border-rose-500/20">
-                  <div class="font-mono text-[10px] text-rose-400 uppercase">Legacy Bottleneck</div>
-                  <p class="text-zinc-300 mt-1">Manual paper ledgers, delayed dealer balance checks &amp; stock mismatches.</p>
-                </div>
-                <div class="p-3 rounded-lg bg-cyan-500/[0.06] border border-cyan-500/20">
-                  <div class="font-mono text-[10px] text-cyan-400 uppercase">Engineered System</div>
-                  <p class="text-zinc-300 mt-1">Real-time SKU batch ledger, credit alerts &amp; 1-click WhatsApp billing.</p>
-                </div>
-                <div class="p-3 rounded-lg bg-emerald-500/[0.06] border border-emerald-500/20">
-                  <div class="font-mono text-[10px] text-emerald-400 uppercase">Business Impact</div>
-                  <p class="text-zinc-300 mt-1">Zero ledger discrepancies &amp; instant dealer payment confirmations.</p>
-                </div>
-              </div>
-
-              <!-- View B: Simulated Automated WhatsApp Invoice -->
-              <div id="erp-view-receipt" class="hidden p-3.5 rounded-lg bg-[#0b141a] border border-emerald-500/25 font-mono text-[11px] text-zinc-200 space-y-1">
-                <div class="flex items-center justify-between text-emerald-400 font-semibold">
-                  <span>✓ A.S. LUBRICANTS • AUTO-DISPATCH RECEIPT</span>
-                  <span>INV #ASL-4092</span>
-                </div>
-                <div class="text-zinc-400">Dealer: Al-Madina Autos (Sukkur) | Brand: CAPRA 20W-50</div>
-                <div class="text-zinc-300">Qty: 12 Cartons | Invoice: PKR 148,800 | Paid: PKR 100,000</div>
-                <div class="text-amber-300">Updated Ledger Balance: PKR 48,800 (Within Credit Limit)</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 hairline-t">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 rounded bg-white/[0.04] font-mono text-[11px] text-zinc-400">Relational SQL</span>
-              <span class="px-2 py-0.5 rounded bg-white/[0.04] font-mono text-[11px] text-zinc-400">Party Ledgers</span>
-              <span class="px-2 py-0.5 rounded bg-white/[0.04] font-mono text-[11px] text-zinc-400">WhatsApp API</span>
-            </div>
-            <button onclick="openArchitectureModal('erp')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-semibold text-xs transition">
-              <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
-              <span>Inspect Architecture</span>
+            <button onclick="openProjectDetail('rabta')" class="text-xs font-mono text-sky-400 hover:text-sky-300">
+              Architecture &amp; Status Breakdown →
             </button>
           </div>
-        </div>
 
-        <!-- CASE STUDY 03: TELECOM SITE AUDIT & SLA OPS (5 Cols) -->
-        <div class="lg:col-span-5 spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/25 font-mono text-[11px] font-semibold text-amber-300">
-                CASE STUDY 03 • INFRASTRUCTURE &amp; SLA
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
+            RABTA — Privacy-First Vehicle Communication System
+          </h3>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+            A mobile communication platform designed to let drivers alert a vehicle owner about double-parking, emergencies, or hazards without exposing personal phone numbers. Combines license plate recognition, QR vehicle stickers, and tokenized real-time messaging.
+          </p>
+
+          <!-- Honest Engineering Status Matrix -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-base/70 border border-border">
+              <div class="text-xs font-mono text-emerald-400 mb-1.5">● Completed Modules</div>
+              <ul class="text-xs text-slate-300 space-y-1.5">
+                <li>• FastAPI REST &amp; WebSocket relay backend</li>
+                <li>• React Native (Expo) iOS/Android client UI</li>
+                <li>• SHA-256 hashed plate &amp; QR lookup flow</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-base/70 border border-border">
+              <div class="text-xs font-mono text-sky-400 mb-1.5">● Tested &amp; Evaluated</div>
+              <ul class="text-xs text-slate-300 space-y-1.5">
+                <li>• Interim university evaluation completed</li>
+                <li>• Tokenized session chat &amp; push alerts</li>
+                <li>• OCR/LPR plate extraction pipeline</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-base/70 border border-border">
+              <div class="text-xs font-mono text-slate-400 mb-1.5">○ Planned Next</div>
+              <ul class="text-xs text-slate-400 space-y-1.5">
+                <li>• Low-light plate accuracy tuning</li>
+                <li>• VoIP call relay stabilization</li>
+                <li>• Final capstone expo release</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border/70">
+            <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400">
+              <span class="px-2.5 py-1 rounded bg-elevated">Python / FastAPI</span>
+              <span class="px-2.5 py-1 rounded bg-elevated">React Native &amp; Expo</span>
+              <span class="px-2.5 py-1 rounded bg-elevated">WebSockets</span>
+              <span class="px-2.5 py-1 rounded bg-elevated">Computer Vision / LPR</span>
+            </div>
+            <a href="https://github.com/sumairali077-dotcom" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-300 hover:text-white">
+              View GitHub Profile ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: A.S. Lubricant ERP -->
+        <article class="rounded-2xl bg-surface border border-border p-6 sm:p-8 card-hover">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-400/10 text-emerald-300 border border-emerald-400/25">
+                In Daily Operational Use
               </span>
-              <span class="font-mono text-xs text-zinc-400">Jazz Deodar / Click2Net</span>
+              <span class="text-xs font-mono text-slate-400">Internal Business Software • Sukkur</span>
             </div>
-
-            <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Telecom Site Audit, Preventive Maintenance &amp; SLA Operations
-            </h3>
-
-            <p class="text-zinc-300 text-sm leading-relaxed" data-tech="Directed field engineering teams, site audits, and preventive maintenance workflows for Hitech Networks (Deodar Project at Jazz Head Office, Sukkur) alongside ISP router/network engineering at Click2Net—enforcing strict telecom SLA uptime benchmarks." data-client="Managed regional telecom tower audits, router configurations, and field engineering teams to prevent network outages before they happen—maintaining 99.4% uptime compliance.">
-              Directed field engineering teams, site audits, and preventive maintenance workflows for Hitech Networks (Deodar Project at Jazz Head Office, Sukkur) alongside ISP router/network engineering at Click2Net—enforcing strict telecom SLA uptime benchmarks.
-            </p>
-
-            <!-- SLA Operations Metrics Box -->
-            <div class="bg-[#07080c] border border-white/10 rounded-xl p-4 space-y-3">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-mono text-zinc-400">REGIONAL SLA COMPLIANCE</span>
-                <span class="font-mono font-bold text-emerald-400">99.4% VERIFIED</span>
-              </div>
-              <div class="w-full h-2 rounded-full bg-white/[0.06] overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full" style="width: 99.4%"></div>
-              </div>
-              <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-[11px]">
-                <div class="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                  <span class="text-zinc-500 block">SCOPE</span>
-                  <span class="text-zinc-200">Site Audits &amp; PM</span>
-                </div>
-                <div class="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                  <span class="text-zinc-500 block">NETWORKING</span>
-                  <span class="text-zinc-200">Routers &amp; ISP NOC</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 hairline-t">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 rounded bg-white/[0.04] font-mono text-[11px] text-zinc-400">SLA Audits</span>
-              <span class="px-2 py-0.5 rounded bg-white/[0.04] font-mono text-[11px] text-zinc-400">Router Config</span>
-            </div>
-            <button onclick="openArchitectureModal('sla')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-semibold text-xs transition">
-              <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
-              <span>Inspect Workflow</span>
+            <button onclick="openProjectDetail('erp')" class="text-xs font-mono text-sky-400 hover:text-sky-300">
+              System Decisions &amp; Workflow →
             </button>
           </div>
+
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
+            A.S. Lubricant — Inventory Ledger &amp; Automated WhatsApp Billing Suite
+          </h3>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+            Built to replace paper registers and manual calculators for our automotive lubricants distribution operations (including Attock lubricant oil lines). Tracks stock movements, customer credit balances, and generates structured WhatsApp invoices and payment receipts.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-base/70 border border-border">
+              <div class="text-xs font-mono text-slate-400 mb-1">Problem Solved</div>
+              <p class="text-xs text-slate-200 leading-relaxed">Eliminated manual ledger lookup delays and billing errors across credit accounts.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-base/70 border border-border">
+              <div class="text-xs font-mono text-slate-400 mb-1">Core Engineering</div>
+              <p class="text-xs text-slate-200 leading-relaxed">Relational double-entry style ledger, SKU stock alerts, and one-click invoice formatting.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-base/70 border border-border">
+              <div class="text-xs font-mono text-slate-400 mb-1">Customer Workflow</div>
+              <p class="text-xs text-slate-200 leading-relaxed">Instant structured sales &amp; recovery receipts dispatched directly via WhatsApp.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border/70">
+            <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400">
+              <span class="px-2.5 py-1 rounded bg-elevated">JavaScript / Web UI</span>
+              <span class="px-2.5 py-1 rounded bg-elevated">Relational SQL Database</span>
+              <span class="px-2.5 py-1 rounded bg-elevated">WhatsApp Messaging Flow</span>
+            </div>
+            <span class="text-xs font-mono text-slate-500">Internal Business Deployment</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Telecom Operations & Automation -->
+        <article class="rounded-2xl bg-surface border border-border p-6 sm:p-8 card-hover">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-sky-400/10 text-sky-300 border border-sky-400/25">
+                Infrastructure &amp; Field Operations
+              </span>
+              <span class="text-xs font-mono text-slate-400">Telecom &amp; Network Support</span>
+            </div>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
+            Telecom Site SLA Tracking &amp; Field Operations Experience
+          </h3>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
+            Hands-on operational coordination across regional telecom tower infrastructure (Hitech Networks / Jazz Deodar), tracking power/network fault tickets, preventive maintenance schedules, and SLA compliance—the practical foundation behind my interest in reliable backend systems.
+          </p>
+
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 pt-2">
+            <span class="px-2.5 py-1 rounded bg-elevated">Network Operations</span>
+            <span class="px-2.5 py-1 rounded bg-elevated">SLA Incident Tracking</span>
+            <span class="px-2.5 py-1 rounded bg-elevated">Field Coordination</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="border-t border-border/70"></div>
+
+    <!-- 04. SKILLS & TECHNOLOGIES -->
+    <section id="skills" class="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+      <div class="space-y-2 mb-10">
+        <p class="text-xs font-mono uppercase tracking-wider text-sky-400">04 / Skills &amp; Technologies</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Practical Engineering Capabilities</h2>
+        <p class="text-sm text-slate-400">Organized by how I actually use tools to build and ship software.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-surface border border-border">
+          <h3 class="text-sm font-mono text-sky-400 mb-3">01. Backend &amp; API Development</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Designing structured REST APIs, real-time WebSocket channels, authentication flows, and business logic.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="px-2.5 py-1 rounded bg-base border border-border">Python</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">FastAPI</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">WebSockets</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface border border-border">
+          <h3 class="text-sm font-mono text-sky-400 mb-3">02. Mobile &amp; Web Interfaces</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Building responsive web dashboards and cross-platform mobile apps focused on clarity and speed.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="px-2.5 py-1 rounded bg-base border border-border">React Native (Expo)</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">JavaScript (ES6+)</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">HTML5 / CSS3</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface border border-border">
+          <h3 class="text-sm font-mono text-sky-400 mb-3">03. Databases &amp; Business Systems</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Structuring normalized data models for inventory, ledger accounting, and automated customer receipts.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="px-2.5 py-1 rounded bg-base border border-border">SQL / PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">SQLite</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">Ledger &amp; ERP Design</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">WhatsApp Automation</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface border border-border">
+          <h3 class="text-sm font-mono text-sky-400 mb-3">04. AI, Tooling &amp; Infrastructure</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Integrating OCR/vision models, Linux deployment basics, Git workflows, and network diagnostics.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="px-2.5 py-1 rounded bg-base border border-border">OCR / LPR Pipelines</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">Git &amp; GitHub</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">Linux / Networking</span>
+            <span class="px-2.5 py-1 rounded bg-base border border-border">AI-Assisted Dev</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="border-t border-border/70"></div>
+
+    <!-- 05. EXPERIENCE & EDUCATION -->
+    <section id="experience" class="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+      <div class="space-y-2 mb-12">
+        <p class="text-xs font-mono uppercase tracking-wider text-sky-400">05 / Experience &amp; Education</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Background &amp; Timeline</h2>
+      </div>
+
+      <div class="space-y-8 border-l border-border ml-3 pl-6 sm:pl-8">
+
+        <div class="relative">
+          <span class="w-3 h-3 rounded-full bg-sky-400 absolute -left-[31px] sm:-left-[39px] top-1.5 ring-4 ring-base"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h3 class="text-base sm:text-lg font-semibold text-white">Independent Software Developer &amp; Systems Builder</h3>
+            <span class="text-xs font-mono text-sky-400">2025 — Present</span>
+          </div>
+          <p class="text-xs font-mono text-slate-400 mb-2">A.S. Lubricant &amp; Capstone Engineering • Sukkur, Pakistan</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Designed and deployed custom inventory and ledger management software with automated WhatsApp invoicing for daily commercial operations, while architecting the RABTA vehicle communication app (FastAPI + React Native).
+          </p>
+        </div>
+
+        <div class="relative">
+          <span class="w-3 h-3 rounded-full bg-slate-500 absolute -left-[31px] sm:-left-[39px] top-1.5 ring-4 ring-base"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h3 class="text-base sm:text-lg font-semibold text-white">Bachelor of Science in Information Technology (BS IT)</h3>
+            <span class="text-xs font-mono text-slate-400">Final Year (2023 — 2027)</span>
+          </div>
+          <p class="text-xs font-mono text-slate-400 mb-2">Shah Abdul Latif University (SALU), Khairpur</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Coursework in Object-Oriented Programming, Information Security, Computer Communication Networks, Operating Systems, Web Services, and Business Process Management.
+          </p>
+        </div>
+
+        <div class="relative">
+          <span class="w-3 h-3 rounded-full bg-slate-500 absolute -left-[31px] sm:-left-[39px] top-1.5 ring-4 ring-base"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h3 class="text-base sm:text-lg font-semibold text-white">Area Sales &amp; Operations Executive</h3>
+            <span class="text-xs font-mono text-slate-400">Feb 2024 — Present</span>
+          </div>
+          <p class="text-xs font-mono text-slate-400 mb-2">General Petroleum • Sukkur Region</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Managing B2B client accounts, stock distribution, and credit recovery workflows—giving me firsthand insight into the commercial challenges that business software needs to solve.
+          </p>
+        </div>
+
+        <div class="relative">
+          <span class="w-3 h-3 rounded-full bg-slate-600 absolute -left-[31px] sm:-left-[39px] top-1.5 ring-4 ring-base"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h3 class="text-base sm:text-lg font-semibold text-white">Telecom &amp; Network Operations Support</h3>
+            <span class="text-xs font-mono text-slate-400">Prior Experience</span>
+          </div>
+          <p class="text-xs font-mono text-slate-400 mb-2">Hitech Networks (Jazz Deodar) &amp; Regional ISP Operations</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Supported field site uptime, fault escalation, and network diagnostics, building a disciplined approach to system reliability and root-cause troubleshooting.
+          </p>
         </div>
 
       </div>
     </section>
 
-    <!-- 3. TECHNICAL MATRIX & ENTERPRISE CAPABILITIES -->
-    <section id="capabilities" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 hairline-t">
-      <div class="mb-12">
-        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">// 02 — ENGINEERING MATRIX</span>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Full-Stack &amp; Infrastructure Capabilities</h2>
+    <div class="border-t border-border/70"></div>
+
+    <!-- 06. THOUGHTS & BUILD LOGS -->
+    <section id="writing" class="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+      <div class="space-y-2 mb-10">
+        <p class="text-xs font-mono uppercase tracking-wider text-sky-400">06 / Thoughts &amp; Build Logs</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Engineering Notes &amp; Lessons Learned</h2>
+        <p class="text-sm text-slate-400">Documenting what I build, break, and learn along the way.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
-        <!-- Column 1: Application & API Engineering -->
-        <div class="spotlight-card rounded-2xl p-6 space-y-5">
-          <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
-              <i data-lucide="code-2" class="w-5 h-5"></i>
-            </div>
-            <span class="font-mono text-[11px] text-zinc-500">LAYER 01</span>
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article onclick="openArticle('erp-log')" class="cursor-pointer rounded-2xl bg-surface border border-border p-6 flex flex-col justify-between card-hover">
           <div>
-            <h3 class="text-lg font-bold text-white">Software, Mobile &amp; AI Engineering</h3>
-            <p class="text-xs text-zinc-400 mt-1">High-throughput backends, cross-platform apps &amp; intelligent automation.</p>
+            <div class="text-xs font-mono text-sky-400 mb-2">Build Log #01 • Business Systems</div>
+            <h3 class="text-base font-semibold text-white mb-2 leading-snug">
+              How I Built a Custom ERP &amp; WhatsApp Billing Tool for a Lubricants Business
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Why off-the-shelf accounting tools failed our local distribution workflow, and how a simple relational ledger + WhatsApp receipts solved daily reconciliation.
+            </p>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-cyan-200">Python</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-cyan-200">FastAPI</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-cyan-200">React Native</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-cyan-200">Expo</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">JavaScript (ES6+)</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">WebSockets</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">AI LPR / OCR</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">Relational SQL</span>
-          </div>
-        </div>
+          <span class="text-xs font-mono text-slate-300 mt-5 inline-block">Read Note →</span>
+        </article>
 
-        <!-- Column 2: Networks, Security & Reliability -->
-        <div class="spotlight-card rounded-2xl p-6 space-y-5">
-          <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
-              <i data-lucide="shield-check" class="w-5 h-5"></i>
-            </div>
-            <span class="font-mono text-[11px] text-zinc-500">LAYER 02</span>
-          </div>
+        <article onclick="openArticle('rabta-log')" class="cursor-pointer rounded-2xl bg-surface border border-border p-6 flex flex-col justify-between card-hover">
           <div>
-            <h3 class="text-lg font-bold text-white">Networks, Security &amp; Infrastructure</h3>
-            <p class="text-xs text-zinc-400 mt-1">Hardened connectivity, cryptographic privacy &amp; preventive operations.</p>
+            <div class="text-xs font-mono text-sky-400 mb-2">Build Log #02 • Mobile &amp; AI</div>
+            <h3 class="text-base font-semibold text-white mb-2 leading-snug">
+              Building RABTA: Connecting Drivers Without Exposing Phone Numbers
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Lessons from pairing FastAPI WebSockets with React Native and license plate recognition—and the real-world edge cases of OCR on Pakistani plates.
+            </p>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-emerald-200">Router &amp; Network Config</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-emerald-200">SLA Compliance</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">Cryptographic Hashing</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">Preventive Maintenance</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">Network Troubleshooting</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">IT Service Optimization</span>
-          </div>
-        </div>
+          <span class="text-xs font-mono text-slate-300 mt-5 inline-block">Read Note →</span>
+        </article>
 
-        <!-- Column 3: Operations, Leadership & Delivery -->
-        <div class="spotlight-card rounded-2xl p-6 space-y-5">
-          <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400">
-              <i data-lucide="compass" class="w-5 h-5"></i>
-            </div>
-            <span class="font-mono text-[11px] text-zinc-500">LAYER 03</span>
-          </div>
+        <article onclick="openArticle('telecom-log')" class="cursor-pointer rounded-2xl bg-surface border border-border p-6 flex flex-col justify-between card-hover">
           <div>
-            <h3 class="text-lg font-bold text-white">Leadership &amp; Enterprise Delivery</h3>
-            <p class="text-xs text-zinc-400 mt-1">Translating stakeholder requirements into adopted production tools.</p>
+            <div class="text-xs font-mono text-sky-400 mb-2">Essay #03 • Career &amp; Systems</div>
+            <h3 class="text-base font-semibold text-white mb-2 leading-snug">
+              What Telecom Field Operations Taught Me About Software Reliability
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              How troubleshooting tower outages and SLA deadlines shaped the way I write error handling, logging, and offline-resilient apps.
+            </p>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-amber-200">Operations Management</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-amber-200">Site Audit POC</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">Client Relationship Mgmt</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">Team Training</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-zinc-300">Decision Making</span>
-          </div>
-        </div>
+          <span class="text-xs font-mono text-slate-300 mt-5 inline-block">Read Note →</span>
+        </article>
       </div>
     </section>
 
-    <!-- 4. VERIFIED EXPERIENCE TIMELINE & CREDENTIALS -->
-    <section id="experience" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 hairline-t">
-      <div class="grid lg:grid-cols-12 gap-12">
-        
-        <!-- Left 7 Cols: Career Trajectory -->
-        <div class="lg:col-span-7 space-y-8">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-cyan-400 block mb-2">// 03 — VERIFIED TRACK RECORD</span>
-            <h2 class="text-3xl font-bold tracking-tight text-white">Engineering &amp; Operations Timeline</h2>
-          </div>
+    <div class="border-t border-border/70"></div>
 
-          <div class="relative border-l border-white/15 ml-3 space-y-6">
-            
-            <!-- Role 1 -->
-            <div class="relative pl-7">
-              <span class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
-              <div class="spotlight-card rounded-xl p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-base font-bold text-white">Software Developer &amp; IT Support Specialist</h3>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">05/2026 – Present</span>
-                </div>
-                <p class="text-xs font-semibold text-emerald-400 mt-1">AS Lubricants, Sukkur</p>
-                <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                  Architected and deployed a custom ERP &amp; ledger software system for lubricant distribution; manage continuous feature releases, database reliability, and day-to-day technical support.
-                </p>
-              </div>
-            </div>
-
-            <!-- Role 2 -->
-            <div class="relative pl-7">
-              <span class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              <div class="spotlight-card rounded-xl p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-base font-bold text-white">PM Coordinator | Site Audit POC</h3>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/[0.05] text-zinc-300">07/2025 – 04/2026</span>
-                </div>
-                <p class="text-xs font-semibold text-cyan-400 mt-1">Hitech Networks Pvt Ltd – Deodar Project (at Jazz Head Office, Sukkur)</p>
-                <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                  Coordinated field engineering teams and directed regional site audits for the Deodar telecom project; executed preventive maintenance schedules to uphold network availability and SLA compliance.
-                </p>
-              </div>
-            </div>
-
-            <!-- Role 3 -->
-            <div class="relative pl-7">
-              <span class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
-              <div class="spotlight-card rounded-xl p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-base font-bold text-white">IT Network Technician</h3>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/[0.05] text-zinc-300">01/2025 – 06/2025</span>
-                </div>
-                <p class="text-xs font-semibold text-cyan-400 mt-1">Click2Net Internet Network Services, Sukkur</p>
-                <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                  Administered ISP network infrastructure, configured routers and customer premises equipment, monitored live links, and resolved technical support escalations.
-                </p>
-              </div>
-            </div>
-
-            <!-- Role 4 -->
-            <div class="relative pl-7">
-              <span class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
-              <div class="spotlight-card rounded-xl p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-base font-bold text-white">IT Support Executive</h3>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/[0.05] text-zinc-300">01/2024 – 11/2024</span>
-                </div>
-                <p class="text-xs font-semibold text-cyan-400 mt-1">Al-Khidmat Diagnostic Center, Sukkur</p>
-                <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                  Resolved hardware and software incidents for clinical and administrative staff while maintaining diagnostic workstations and medical IT equipment.
-                </p>
-              </div>
-            </div>
-
-            <!-- Role 5 -->
-            <div class="relative pl-7">
-              <span class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <div class="spotlight-card rounded-xl p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-base font-bold text-white">Director (Delegate Affairs) &amp; Team Member</h3>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/[0.05] text-zinc-300">07/2023 – 03/2024</span>
-                </div>
-                <p class="text-xs font-semibold text-amber-400 mt-1">Youth Model United Nations (YMUN), Sukkur</p>
-                <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                  Led delegate relations, digital media production, and live event coverage alongside cross-functional media teams.
-                </p>
-              </div>
-            </div>
-
-            <!-- Role 6 -->
-            <div class="relative pl-7">
-              <span class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
-              <div class="spotlight-card rounded-xl p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-base font-bold text-white">Data Entry Operator</h3>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/[0.05] text-zinc-300">07/2022 – 01/2023</span>
-                </div>
-                <p class="text-xs font-semibold text-cyan-400 mt-1">AS Lubricants, Sukkur</p>
-                <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                  Maintained high-accuracy confidential business and inventory records—gaining the firsthand operational insight later used to engineer their custom ERP software.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Right 5 Cols: Education, Honors & Languages -->
-        <div class="lg:col-span-5 space-y-8">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">// 04 — PRINCIPAL PROFILE &amp; CREDENTIALS</span>
-            <h2 class="text-3xl font-bold tracking-tight text-white">Identity, Education &amp; Recognition</h2>
-          </div>
-
-          <!-- Executive Framed Portrait & Engineering Base Card -->
-          <div class="spotlight-card rounded-2xl p-5 flex flex-col sm:flex-row items-center sm:items-start gap-5 border-cyan-500/25">
-            <div class="relative w-[220px] sm:w-[155px] h-[240px] sm:h-[185px] rounded-xl overflow-hidden border border-white/15 bg-[#07080c] shrink-0 shadow-xl">
-              <img src="profile.jpg" alt="Sumair Ali — Principal Systems & Full-Stack Architect" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
-              <div class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-cyan-500/10 to-emerald-500/10 text-center p-3">
-                <span class="font-mono text-2xl font-bold text-white tracking-wider">SA</span>
-                <span class="font-mono text-[10px] text-cyan-400 mt-1">SUMAIR ALI</span>
-              </div>
-              <div class="absolute bottom-2 left-2 right-2 px-2 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/10 flex items-center justify-between">
-                <span class="font-mono text-[9px] text-emerald-400 font-semibold">● VERIFIED</span>
-                <span class="font-mono text-[9px] text-zinc-300">PK-SUK</span>
-              </div>
-            </div>
-
-            <div class="space-y-3 text-center sm:text-left">
-              <div>
-                <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-400">Principal Systems &amp; Full-Stack Architect</span>
-                <h3 class="text-lg font-bold text-white mt-0.5">Sumair Ali</h3>
-              </div>
-              <p class="text-xs text-zinc-400 leading-relaxed">
-                Bridging production software engineering (AI LPR, WebSockets, Enterprise ERP) with field-proven telecom &amp; ISP infrastructure reliability.
-              </p>
-              <div class="space-y-1.5 pt-1 font-mono text-[11px] text-zinc-300">
-                <div class="flex items-center justify-center sm:justify-start gap-2">
-                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
-                  <span>Sukkur 65200, Sindh, Pakistan</span>
-                </div>
-                <div class="flex items-center justify-center sm:justify-start gap-2">
-                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-                  <span>BS IT — SALU Khairpur (2027)</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Education Cards -->
-          <div class="space-y-3">
-            <div class="spotlight-card rounded-xl p-4 border-l-2 border-l-cyan-400">
-              <div class="flex items-center justify-between font-mono text-[11px] text-cyan-400">
-                <span>DEGREE PROGRAM</span>
-                <span>Expected 2027</span>
-              </div>
-              <h3 class="text-sm font-bold text-white mt-1">BS Information Technology</h3>
-              <p class="text-xs text-zinc-400 mt-0.5">Shah Abdul Latif University, Khairpur</p>
-            </div>
-
-            <div class="spotlight-card rounded-xl p-4 border-l-2 border-l-emerald-400">
-              <div class="flex items-center justify-between font-mono text-[11px] text-emerald-400">
-                <span>CERTIFICATION</span>
-                <span>2025</span>
-              </div>
-              <h3 class="text-sm font-bold text-white mt-1">Certificate in Information Technology (CIT)</h3>
-              <p class="text-xs text-zinc-400 mt-0.5">E-TECH Institute, Sukkur</p>
-            </div>
-
-            <div class="spotlight-card rounded-xl p-4">
-              <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
-                <span>HIGHER SECONDARY</span>
-                <span>2022</span>
-              </div>
-              <h3 class="text-sm font-bold text-white mt-1">Intermediate (Pre-Medical)</h3>
-              <p class="text-xs text-zinc-400 mt-0.5">Govt. Cadet College Pano Aqil</p>
-            </div>
-
-            <div class="spotlight-card rounded-xl p-4">
-              <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
-                <span>SECONDARY</span>
-                <span>2020</span>
-              </div>
-              <h3 class="text-sm font-bold text-white mt-1">Matriculation (Computer Science)</h3>
-              <p class="text-xs text-zinc-400 mt-0.5">Govt. Modern (N) High School, Sukkur</p>
-            </div>
-          </div>
-
-          <!-- Honors & Languages -->
-          <div class="spotlight-card rounded-2xl p-5 space-y-4">
-            <h3 class="font-mono text-xs uppercase tracking-wider text-amber-400">Honors &amp; Leadership Awards</h3>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-300">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="trophy" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                <span><strong class="text-white">Best Delegate</strong> — AUMUN (Aror University MUN 2026)</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="award" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                <span><strong class="text-white">Best Team Management Award (2024)</strong> — Youth Model United Nations</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="star" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span><strong class="text-white">Best Director &amp; Best Team Member</strong> — YMUN Sukkur</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="medal" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
-                <span><strong class="text-white">Badminton Champion</strong></span>
-              </li>
-            </ul>
-
-            <div class="pt-3 hairline-t flex items-center justify-between">
-              <span class="font-mono text-[11px] text-zinc-400">LANGUAGES</span>
-              <div class="flex gap-1.5 font-mono text-[11px]">
-                <span class="px-2.5 py-0.5 rounded bg-white/[0.06] text-white">English</span>
-                <span class="px-2.5 py-0.5 rounded bg-white/[0.06] text-white">Urdu</span>
-                <span class="px-2.5 py-0.5 rounded bg-white/[0.06] text-white">Sindhi</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 5. CLIENT SOFTWARE SCOPING & INSTANT PROPOSAL BUILDER -->
-    <section id="scoper" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 hairline-t">
-      <div class="max-w-3xl mb-12 space-y-3">
-        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400 block">// 05 — CLIENT SOLUTIONS ARCHITECT</span>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Scope Your Custom Software Build</h2>
-        <p class="text-zinc-400 text-sm sm:text-base">
-          Configure your software requirements below. The engine automatically recommends the optimal tech architecture and generates a structured brief ready to dispatch via WhatsApp or Email.
-        </p>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Left 7 Cols: Interactive Configurator -->
-        <div class="lg:col-span-7 spotlight-card rounded-2xl p-6 sm:p-8 space-y-6">
-          
-          <!-- Step 1: System Category -->
-          <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-zinc-300 mb-3">
-              01. System Category
-            </label>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="scope-type-group">
-              <button type="button" data-scope-type="ERP / Inventory & Billing" class="scope-type-btn active p-3 rounded-xl border border-cyan-400/60 bg-cyan-500/15 text-left transition">
-                <div class="text-xs font-bold text-white">ERP / Inventory</div>
-                <div class="font-mono text-[10px] text-cyan-300 mt-0.5">Ledgers &amp; POS</div>
-              </button>
-              <button type="button" data-scope-type="Mobile App (iOS & Android)" class="scope-type-btn p-3 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition">
-                <div class="text-xs font-bold text-white">Mobile App</div>
-                <div class="font-mono text-[10px] text-zinc-400 mt-0.5">React Native</div>
-              </button>
-              <button type="button" data-scope-type="AI / Computer Vision" class="scope-type-btn p-3 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition">
-                <div class="text-xs font-bold text-white">AI / Automation</div>
-                <div class="font-mono text-[10px] text-zinc-400 mt-0.5">LPR, OCR &amp; Bots</div>
-              </button>
-              <button type="button" data-scope-type="Full-Stack Web Platform" class="scope-type-btn p-3 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition">
-                <div class="text-xs font-bold text-white">Web Platform</div>
-                <div class="font-mono text-[10px] text-zinc-400 mt-0.5">SaaS &amp; APIs</div>
-              </button>
-              <button type="button" data-scope-type="Network & IT Infrastructure" class="scope-type-btn col-span-2 sm:col-span-2 p-3 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition">
-                <div class="text-xs font-bold text-white">Network &amp; IT Infrastructure</div>
-                <div class="font-mono text-[10px] text-zinc-400 mt-0.5">Router Config, Security &amp; SLA Audits</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Step 2: Core Modules (Multi-Select Pills) -->
-          <div>
-            <label class="block font-mono text-xs uppercase tracking-wider text-zinc-300 mb-3">
-              02. Select Required Modules
-            </label>
-            <div class="flex flex-wrap gap-2" id="scope-modules-group">
-              <button type="button" data-module="Automated WhatsApp Invoices" class="module-pill active px-3 py-1.5 rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-200 font-mono text-xs transition">
-                ✓ Automated WhatsApp Invoices
-              </button>
-              <button type="button" data-module="Customer Credit & Ledger Tracking" class="module-pill active px-3 py-1.5 rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-200 font-mono text-xs transition">
-                ✓ Customer Credit &amp; Ledgers
-              </button>
-              <button type="button" data-module="Real-Time Chat / WebSockets" class="module-pill px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white font-mono text-xs transition">
-                + Real-Time Chat / WebSockets
-              </button>
-              <button type="button" data-module="AI Plate / Document Scan" class="module-pill px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white font-mono text-xs transition">
-                + AI Plate / Document Scan
-              </button>
-              <button type="button" data-module="Role-Based Admin Dashboard" class="module-pill px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white font-mono text-xs transition">
-                + Role-Based Admin Dashboard
-              </button>
-              <button type="button" data-module="Encrypted Auth & Audit Logs" class="module-pill px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white font-mono text-xs transition">
-                + Encrypted Auth &amp; Audit Logs
-              </button>
-            </div>
-          </div>
-
-          <!-- Step 3: Timeline & Deployment Target -->
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="scope-timeline" class="block font-mono text-xs uppercase tracking-wider text-zinc-300 mb-2">
-                03. Target Timeline
-              </label>
-              <select id="scope-timeline" onchange="updateProposalPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090a0f] border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400">
-                <option value="Rapid MVP (2 – 4 Weeks)">Rapid MVP (2 – 4 Weeks)</option>
-                <option value="Standard Production Build (4 – 8 Weeks)" selected>Standard Production Build (4 – 8 Weeks)</option>
-                <option value="Enterprise Full-Suite (2 – 3 Months)">Enterprise Full-Suite (2 – 3 Months)</option>
-              </select>
-            </div>
-            <div>
-              <label for="scope-deploy" class="block font-mono text-xs uppercase tracking-wider text-zinc-300 mb-2">
-                04. Deployment Target
-              </label>
-              <select id="scope-deploy" onchange="updateProposalPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090a0f] border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400">
-                <option value="Cloud Hosted (AWS / VPS / Vercel)" selected>Cloud Hosted (Global Access)</option>
-                <option value="Hybrid Cloud + Offline Local Sync">Hybrid Cloud + Offline Local Sync</option>
-                <option value="iOS & Android App Stores + Cloud API">iOS &amp; Android Stores + Cloud API</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Step 4: Client Identity & Notes -->
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="client-name" class="block font-mono text-xs uppercase tracking-wider text-zinc-300 mb-2">
-                05. Your Name / Company *
-              </label>
-              <input id="client-name" oninput="updateProposalPreview()" type="text" placeholder="e.g. Tariq Mahmood — Apex Distributors" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090a0f] border border-white/15 text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-cyan-400" />
-            </div>
-            <div>
-              <label for="client-notes" class="block font-mono text-xs uppercase tracking-wider text-zinc-300 mb-2">
-                06. Custom Notes (Optional)
-              </label>
-              <input id="client-notes" oninput="updateProposalPreview()" type="text" placeholder="e.g. Need multi-branch stock reporting" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090a0f] border border-white/15 text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-cyan-400" />
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right 5 Cols: Live Generated Architecture Recommendation & Dispatch -->
+    <!-- 07. CONTACT & SOCIAL PROFILES -->
+    <section id="contact" class="max-w-5xl mx-auto px-5 sm:px-8 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div class="lg:col-span-5 space-y-4">
-          <div class="spotlight-card rounded-2xl p-6 border-cyan-500/30 space-y-5">
-            <div class="flex items-center justify-between hairline-b pb-3">
-              <div>
-                <span class="font-mono text-[11px] text-cyan-400 uppercase block">Auto-Generated Specification</span>
-                <h3 class="text-base font-bold text-white mt-0.5">Recommended Blueprint &amp; Brief</h3>
-              </div>
-              <button onclick="copyGeneratedBrief()" class="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 font-mono text-[11px] text-zinc-200 flex items-center gap-1.5 transition">
-                <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i>
-                <span>Copy Brief</span>
-              </button>
-            </div>
+          <p class="text-xs font-mono uppercase tracking-wider text-sky-400">07 / Contact</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Let's Connect</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Whether you are hiring a software engineer, looking to automate a business workflow, or want to discuss an AI/full-stack project, feel free to reach out.
+          </p>
 
-            <!-- Recommended Stack Output -->
-            <div class="p-3.5 rounded-xl bg-cyan-500/[0.06] border border-cyan-500/20 space-y-1.5">
-              <div class="font-mono text-[10px] text-cyan-300 uppercase">Recommended Architecture Stack</div>
-              <div id="recommended-stack-text" class="font-mono text-xs text-white font-semibold">
-                Python (FastAPI) + Relational SQL Ledger Engine + WhatsApp Cloud Webhook
-              </div>
+          <div class="space-y-2.5 pt-2 text-sm font-mono">
+            <div class="flex items-center gap-3 text-slate-300">
+              <span class="text-slate-500">Email:</span>
+              <a href="mailto:hello@sumairali.dev" class="text-sky-400 hover:underline">hello@sumairali.dev</a>
             </div>
-
-            <!-- Live Preview of Message to Send -->
-            <div>
-              <span class="font-mono text-[10px] text-zinc-500 uppercase block mb-1.5">Ready-to-Send Proposal Brief</span>
-              <pre id="proposal-preview-box" class="p-3.5 rounded-xl bg-[#07080c] border border-white/10 font-mono text-[11px] text-zinc-300 whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto"></pre>
+            <div class="flex items-center gap-3 text-slate-300">
+              <span class="text-slate-500">GitHub:</span>
+              <a href="https://github.com/sumairali077-dotcom" target="_blank" rel="noopener noreferrer" class="hover:text-white">github.com/sumairali077-dotcom ↗</a>
             </div>
-
-            <!-- 1-Click Dispatch Buttons -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <button onclick="dispatchProposal('whatsapp')" class="py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/15">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span>Send via WhatsApp</span>
-              </button>
-              <button onclick="dispatchProposal('email')" class="py-3 px-4 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
-                <span>Send via Email</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Direct Verified Endpoints Strip -->
-          <div class="spotlight-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-            <div class="space-y-1">
-              <div class="font-mono text-[10px] text-zinc-500 uppercase">Direct Engineering Endpoints</div>
-              <div class="font-mono text-zinc-200">+92 321 1229636 • sumairali20125@gmail.com</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="copyDirect('+92 321 1229636', 'Phone / WhatsApp Copied')" class="px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 font-mono text-[11px] text-emerald-300 transition">
-                Copy Phone
-              </button>
-              <button onclick="copyDirect('sumairali20125@gmail.com', 'Email Copied')" class="px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 font-mono text-[11px] text-cyan-300 transition">
-                Copy Email
-              </button>
+            <div class="flex items-center gap-3 text-slate-300">
+              <span class="text-slate-500">Location:</span>
+              <span>Sukkur, Sindh, Pakistan</span>
             </div>
           </div>
         </div>
 
+        <div class="lg:col-span-7">
+          <form onsubmit="handleContactSubmit(event)" class="rounded-2xl bg-surface border border-border p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
+                <input type="text" id="contactName" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-lg bg-base border border-border text-sm text-white focus:outline-none focus:border-sky-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">Email Address</label>
+                <input type="email" id="contactEmail" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 rounded-lg bg-base border border-border text-sm text-white focus:outline-none focus:border-sky-400" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">How can we work together?</label>
+              <textarea id="contactMsg" rows="4" required placeholder="Tell me about your team, software idea, or operational problem..." class="w-full px-3.5 py-2.5 rounded-lg bg-base border border-border text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-sky-400 text-slate-950 text-sm font-semibold hover:bg-sky-300 transition-colors">
+                Send Message
+              </button>
+              <span id="contactStatus" class="hidden text-xs font-mono text-emerald-400">Opening your email client...</span>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="relative z-10 hairline-t bg-[#030305] py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
-      <div>
-        <span class="text-zinc-300 font-semibold">SUMAIR ALI</span> — Full-Stack Software Developer &amp; Distributed Systems Architect • Sukkur, Pakistan
-      </div>
+  <!-- Footer -->
+  <footer class="border-t border-border/80 bg-base py-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+      <span>© 2026 Sumair Ali • Built with clean HTML, Tailwind CSS &amp; JavaScript</span>
       <div class="flex items-center gap-5">
-        <button onclick="openCommandPalette()" class="hover:text-cyan-400 transition">⌘K Command Palette</button>
-        <a href="#systems" class="hover:text-white transition">Case Studies</a>
-        <a href="#scoper" class="hover:text-emerald-400 transition">Start a Build</a>
+        <a href="https://github.com/sumairali077-dotcom" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300">GitHub</a>
+        <a href="mailto:hello@sumairali.dev" class="hover:text-slate-300">hello@sumairali.dev</a>
+        <a href="#top" class="hover:text-slate-300">Back to Top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- INTERACTIVE SYSTEM ARCHITECTURE BLUEPRINT MODAL -->
-  <div id="arch-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
-    <div class="bg-[#0b0c10] border border-white/15 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
-      
-      <!-- Modal Header -->
-      <div class="sticky top-0 z-10 bg-[#0b0c10]/95 backdrop-blur-md px-6 py-4 hairline-b flex items-center justify-between">
+  <!-- Modal for Build Logs & Project Details -->
+  <dialog id="readerModal" class="w-full max-w-2xl rounded-2xl bg-surface border border-border text-slate-200 p-0 shadow-2xl">
+    <div class="p-6 sm:p-8 space-y-4">
+      <div class="flex items-start justify-between gap-4 border-b border-border pb-4">
         <div>
-          <span id="arch-modal-badge" class="font-mono text-[11px] text-cyan-400 uppercase block"></span>
-          <h3 id="arch-modal-title" class="text-lg sm:text-xl font-bold text-white mt-0.5"></h3>
+          <span id="modalTag" class="text-xs font-mono text-sky-400 block mb-1">Build Log</span>
+          <h3 id="modalTitle" class="text-xl font-bold text-white">Title</h3>
         </div>
-        <button onclick="closeArchitectureModal()" aria-label="Close Architecture Blueprint" class="p-2 rounded-lg bg-white/[0.05] hover:bg-white/10 text-zinc-400 hover:text-white transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="document.getElementById('readerModal').close()" class="px-2.5 py-1 rounded bg-elevated text-xs font-mono text-slate-400 hover:text-white">
+          ESC ✕
+        </button>
+      </div>
+      <div id="modalBody" class="text-sm text-slate-300 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto pr-1"></div>
+    </div>
+  </dialog>
+
+  <!-- Secondary Project Scoper Modal -->
+  <dialog id="scoperModal" class="w-full max-w-xl rounded-2xl bg-surface border border-border text-slate-200 p-0 shadow-2xl">
+    <div class="p-6 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-border pb-4">
+        <div>
+          <span class="text-xs font-mono text-sky-400 block mb-1">Optional Project Brief Helper</span>
+          <h3 class="text-lg font-bold text-white">Scope a Software Build</h3>
+        </div>
+        <button onclick="document.getElementById('scoperModal').close()" class="px-2.5 py-1 rounded bg-elevated text-xs font-mono text-slate-400 hover:text-white">
+          ESC ✕
         </button>
       </div>
 
-      <!-- Modal Content -->
-      <div class="p-6 space-y-6">
-        <p id="arch-modal-desc" class="text-sm text-zinc-300 leading-relaxed"></p>
-
-        <!-- Interactive SVG Node-Graph Architecture Diagram -->
-        <div class="bg-[#050609] border border-white/10 rounded-xl p-4 sm:p-6">
-          <div class="flex items-center justify-between mb-3">
-            <span class="font-mono text-[11px] text-zinc-400 uppercase">Interactive System Topology (Click any node to inspect)</span>
-            <span class="font-mono text-[11px] text-emerald-400">● Live Data Path</span>
-          </div>
-
-          <!-- Dynamic SVG Diagram Container -->
-          <div id="arch-svg-container" class="w-full overflow-x-auto"></div>
-
-          <!-- Selected Node Inspector Box -->
-          <div id="arch-node-inspector" class="mt-4 p-4 rounded-xl bg-white/[0.03] border border-cyan-500/30">
-            <div class="flex items-center justify-between">
-              <span id="node-inspector-title" class="font-mono text-xs font-bold text-cyan-300"></span>
-              <span id="node-inspector-tag" class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-200"></span>
-            </div>
-            <p id="node-inspector-tech" class="text-xs sm:text-sm text-zinc-200 mt-2 leading-relaxed"></p>
-            <p id="node-inspector-plain" class="text-xs text-zinc-400 mt-1.5 italic"></p>
-          </div>
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1.5">1. System Type</label>
+          <select id="scopeType" class="w-full px-3 py-2 rounded-lg bg-base border border-border text-white">
+            <option>Custom Inventory / Ledger ERP System</option>
+            <option>Full-Stack Web Application &amp; API</option>
+            <option>Cross-Platform Mobile App (React Native)</option>
+            <option>AI / OCR / WhatsApp Workflow Automation</option>
+          </select>
         </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <button onclick="closeArchitectureModal()" class="px-4 py-2 rounded-xl bg-white/[0.05] text-zinc-300 hover:text-white text-xs font-semibold transition">
-            Close Blueprint
-          </button>
-          <a href="#scoper" onclick="closeArchitectureModal()" class="px-5 py-2.5 rounded-xl bg-white text-black hover:bg-cyan-300 font-bold text-xs transition">
-            Commission a Similar Architecture →
-          </a>
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1.5">2. Key Operational Goal</label>
+          <input type="text" id="scopeGoal" placeholder="e.g., Automate daily invoicing and track warehouse stock" class="w-full px-3 py-2 rounded-lg bg-base border border-border text-white" />
         </div>
+        <button onclick="sendScopedBrief()" class="w-full py-2.5 rounded-lg bg-sky-400 text-slate-950 font-semibold hover:bg-sky-300 transition-colors">
+          Prepare Email Brief to Sumair →
+        </button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- COMMAND PALETTE (⌘K / Ctrl+K) -->
-  <div id="cmd-palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 sm:pt-28 p-4 bg-black/80 backdrop-blur-md">
-    <div class="bg-[#0e1017] border border-white/15 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl">
-      <div class="flex items-center gap-3 px-4 py-3.5 hairline-b">
-        <i data-lucide="search" class="w-4 h-4 text-cyan-400 shrink-0"></i>
-        <input id="cmd-input" type="text" placeholder="Type a command or search (e.g., RABTA, ERP, Architecture, WhatsApp)..." class="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none" />
-        <button onclick="closeCommandPalette()" class="font-mono text-[10px] px-2 py-1 rounded bg-white/10 text-zinc-400 hover:text-white">ESC</button>
-      </div>
-      <div id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1">
-        <!-- Populated dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- APPLICATION LOGIC -->
   <script>
-    // Initialize Lucide icons
-    lucide.createIcons();
-
-    // 1. MOUSE-TRACKING SPOTLIGHT HOVER EFFECT (Stripe / Linear style)
-    document.querySelectorAll('.spotlight-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    // 2. TOAST NOTIFICATION SYSTEM
-    let toastTimer;
-    function showToast(title, message) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-title').textContent = title;
-      document.getElementById('toast-message').textContent = message;
-      toast.classList.remove('translate-y-24', 'opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('translate-y-24', 'opacity-0');
-      }, 3000);
-    }
-
-    function copyDirect(text, label) {
-      const el = document.createElement('textarea');
-      el.value = text;
-      document.body.appendChild(el);
-      el.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(el);
-      showToast(label, text);
-    }
-
-    // 3. AUDIENCE VIEW SWITCHER ("Recruiter / Technical Deep-Dive" vs "Business Client / ROI Mode")
-    let currentAudienceMode = 'tech';
-    function setAudienceMode(mode) {
-      currentAudienceMode = mode;
-      const techBtn = document.getElementById('mode-tech-btn');
-      const clientBtn = document.getElementById('mode-client-btn');
-
-      if (mode === 'tech') {
-        techBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-2 bg-white/10 text-white shadow-sm';
-        clientBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-2 text-zinc-400 hover:text-white';
-        document.getElementById('hero-summary').textContent =
-          'Architecting low-latency mobile platforms, real-time WebSocket brokers, AI computer-vision pipelines, and production enterprise ERP systems—backed by hands-on telecom infrastructure and 99%+ SLA network reliability.';
-      } else {
-        clientBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-2 bg-emerald-500/20 text-emerald-200 border border-emerald-500/30 shadow-sm';
-        techBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-2 text-zinc-400 hover:text-white';
-        document.getElementById('hero-summary').textContent =
-          'I build custom business software, mobile apps, and automated billing systems that replace manual paperwork, eliminate accounting errors, and automate customer communication on WhatsApp—delivered fast and built to scale.';
-      }
-
-      document.querySelectorAll('[data-tech][data-client]').forEach(el => {
-        el.innerHTML = mode === 'tech' ? el.getAttribute('data-tech') : el.getAttribute('data-client');
-      });
-
-      showToast(
-        mode === 'tech' ? 'Technical Deep-Dive Active' : 'Business Client / ROI Mode Active',
-        mode === 'tech' ? 'Showing architecture specs, protocols & SLA metrics.' : 'Showing business outcomes, automation ROI & turnaround.'
-      );
-    }
-
-    // 4. INTERACTIVE LIVE SYSTEM TELEMETRY CARD (HERO)
-    const telemetryData = {
-      rabta: {
-        status: '● Zero-Knowledge Relay Active',
-        archKey: 'rabta',
-        rows: [
-          { label: 'Core Engine', val: 'FastAPI + WebSockets + AI LPR', accent: 'text-cyan-300' },
-          { label: 'Privacy Layer', val: 'SHA-256 Tokenized Identity Vault', accent: 'text-emerald-300' },
-          { label: 'Client Runtime', val: 'React Native (Expo) iOS / Android', accent: 'text-white' },
-          { label: 'PII Exposure', val: '0.0% (Phone Numbers Never Shared)', accent: 'text-emerald-400' }
-        ]
+    const contentLibrary = {
+      'erp-log': {
+        tag: 'Build Log #01 • Business Systems',
+        title: 'How I Built a Custom ERP & WhatsApp Billing Tool for a Lubricants Business',
+        body: `
+          <p>Running daily lubricant distribution involves dozens of small credit transactions, varying pack sizes, and constant customer inquiries about remaining balances. Relying on paper notebooks meant reconciliation took hours at the end of every week.</p>
+          <p><strong class="text-white">Key Engineering Decisions:</strong></p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong class="text-white">Single Source of Truth:</strong> Designed a clean relational schema separating stock-in batches, customer credit ledgers, and payment recoveries so every invoice automatically updates both inventory and receivables.</li>
+            <li><strong class="text-white">Zero-Friction Customer Receipts:</strong> Instead of forcing shopkeepers to install a custom app, the system formats crisp, structured receipts ready to dispatch over WhatsApp—cutting payment follow-up friction immediately.</li>
+            <li><strong class="text-white">Lesson Learned:</strong> Software built for non-technical operators succeeds when data entry takes fewer clicks than writing in a register.</li>
+          </ul>
+        `
       },
-      erp: {
-        status: '● A.S. Lubricant & CAPRA ERP Live',
-        archKey: 'erp',
-        rows: [
-          { label: 'Deployment', val: 'Production Distribution Ops (Sukkur)', accent: 'text-emerald-300' },
-          { label: 'Ledger Engine', val: 'Real-Time Party Balance & Credit Alerts', accent: 'text-cyan-300' },
-          { label: 'Automation', val: 'Structured WhatsApp Invoice & Receipt', accent: 'text-amber-300' },
-          { label: 'Accuracy', val: '100% Automated Stock Reconciliation', accent: 'text-white' }
-        ]
+      'rabta-log': {
+        tag: 'Build Log #02 • Mobile & AI',
+        title: 'Building RABTA: Connecting Drivers Without Exposing Phone Numbers',
+        body: `
+          <p>In busy commercial areas, blocked vehicles are a daily headache, yet leaving a personal mobile number on a dashboard exposes vehicle owners to spam and privacy risks.</p>
+          <p><strong class="text-white">How It Works Under the Hood:</strong></p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong class="text-white">Dual Identification:</strong> A user can either scan a vehicle's windshield QR sticker or capture the license plate using our OCR/LPR pipeline.</li>
+            <li><strong class="text-white">Privacy Layer:</strong> Plate strings are normalized and hashed (SHA-256) before lookup so raw identifiers aren't exposed in client-side session payloads.</li>
+            <li><strong class="text-white">Real-Time Relay:</strong> FastAPI WebSockets create a temporary communication channel between the scanner and the vehicle owner with instant push notifications.</li>
+          </ul>
+        `
       },
-      sla: {
-        status: '● Telecom Field & NOC Operations',
-        archKey: 'sla',
-        rows: [
-          { label: 'Enterprise Scope', val: 'Deodar Project (Jazz HQ) & Click2Net', accent: 'text-amber-300' },
-          { label: 'SLA Uptime', val: '99.4% Preventive Maintenance Compliance', accent: 'text-emerald-400' },
-          { label: 'Infrastructure', val: 'Router Config, Site Audits & ISP Links', accent: 'text-cyan-300' },
-          { label: 'Coordination', val: 'Multi-Team Field Dispatch & NOC Escalation', accent: 'text-white' }
-        ]
+      'telecom-log': {
+        tag: 'Essay #03 • Career & Systems',
+        title: 'What Telecom Field Operations Taught Me About Software Reliability',
+        body: `
+          <p>Before writing production business software, I worked in regional telecom operations supporting site uptime and SLA compliance. When a tower goes down, nobody cares about excuses—they care about fast diagnosis, clear escalation logs, and verified recovery.</p>
+          <p><strong class="text-white">How That Shapes My Code:</strong></p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong class="text-white">Design for Poor Connectivity:</strong> Field environments taught me to handle intermittent mobile data gracefully with clear loading states and retry-safe API requests.</li>
+            <li><strong class="text-white">Readable Audit Trails:</strong> Just like network fault tickets, financial and inventory records need timestamped logs so every state change can be traced back cleanly.</li>
+          </ul>
+        `
+      },
+      'rabta': {
+        tag: 'System Architecture • RABTA',
+        title: 'RABTA Technical Architecture & Honest Scope',
+        body: `
+          <p><strong class="text-white">Stack:</strong> Python (FastAPI), WebSockets, React Native (Expo), SQLite/PostgreSQL, and OCR/LPR image processing.</p>
+          <p><strong class="text-white">Architecture Flow:</strong></p>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li>Client captures plate image or scans QR sticker inside the Expo mobile app.</li>
+            <li>Backend extracts alphanumeric plate text, normalizes formatting, and queries the hashed vehicle registry.</li>
+            <li>If matched, FastAPI issues a short-lived session token and triggers a push notification + WebSocket room for real-time messaging without revealing phone numbers.</li>
+          </ol>
+          <p class="text-xs text-slate-400 pt-2">Status note: Core API, mobile UI, QR flow, and WebSocket messaging are built and tested; final LPR accuracy tuning is underway ahead of the university capstone showcase.</p>
+        `
+      },
+      'erp': {
+        tag: 'System Architecture • A.S. Lubricant ERP',
+        title: 'A.S. Lubricant Ledger & Billing Workflow',
+        body: `
+          <p><strong class="text-white">Operational Context:</strong> Built for daily wholesale/retail lubricant distribution in Sukkur, Sindh.</p>
+          <p><strong class="text-white">Core Modules:</strong></p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong class="text-white">Product &amp; Carton Inventory:</strong> Tracks liter variants, carton quantities, and unit pricing.</li>
+            <li><strong class="text-white">Customer Khata / Ledger:</strong> Maintains running balances, partial cash/bank recoveries, and overdue flags.</li>
+            <li><strong class="text-white">Automated WhatsApp Summaries:</strong> Generates clean plain-text invoice and recovery confirmations tailored for fast mobile reading.</li>
+          </ul>
+        `
       }
     };
 
-    function switchTelemetry(key) {
-      const data = telemetryData[key];
-      document.querySelectorAll('.tel-tab').forEach(btn => {
-        btn.className = 'tel-tab py-2 px-2 rounded-lg text-zinc-400 hover:text-white transition truncate';
-      });
-      document.getElementById(`tel-tab-${key}`).className =
-        'tel-tab py-2 px-2 rounded-lg bg-white/10 text-cyan-300 font-semibold transition truncate';
-
-      const body = document.getElementById('telemetry-body');
-      body.innerHTML = data.rows.map(r => `
-        <div class="flex items-center justify-between py-2 hairline-b last:border-none gap-3">
-          <span class="font-mono text-[11px] text-zinc-500">${r.label}</span>
-          <span class="font-mono text-xs font-semibold ${r.accent} text-right">${r.val}</span>
-        </div>
-      `).join('');
-
-      document.getElementById('telemetry-status-text').textContent = data.status;
-      document.getElementById('telemetry-arch-btn').setAttribute('onclick', `openArchitectureModal('${data.archKey}')`);
-    }
-    switchTelemetry('rabta');
-
-    // 5. RABTA LIVE FLOW SIMULATOR
-    let simRunning = false;
-    function runRabtaSimulation() {
-      if (simRunning) return;
-      simRunning = true;
-      const btn = document.getElementById('rabta-sim-btn');
-      btn.classList.add('opacity-60');
-
-      const log = document.getElementById('rabta-log');
-      const steps = [1, 2, 3, 4];
-      steps.forEach(s => {
-        const card = document.getElementById(`rabta-step-${s}`);
-        card.classList.remove('border-cyan-400', 'bg-cyan-500/10', 'border-emerald-400', 'bg-emerald-500/10');
-        card.classList.add('border-white/10', 'bg-white/[0.03]');
-      });
-
-      const sequence = [
-        {
-          step: 1,
-          sub: 'Plate: LEA-26-849',
-          color: 'cyan',
-          msg: '[00:00.04s] AI LPR + QR Scanner captured plate "LEA-26-849" -> Normalized.'
-        },
-        {
-          step: 2,
-          sub: 'Hash: 9f84c2...e1a',
-          color: 'cyan',
-          msg: '[00:00.11s] FastAPI generated ephemeral SHA-256 session token (TTL: 15m). Owner phone stays encrypted.'
-        },
-        {
-          step: 3,
-          sub: 'WS Room #8841',
-          color: 'cyan',
-          msg: '[00:00.18s] WebSocket broker paired caller & owner via anonymous push channel.'
-        },
-        {
-          step: 4,
-          sub: 'Connected • 0 PII',
-          color: 'emerald',
-          msg: '[00:00.24s] ✓ Encrypted VoIP/Chat active. Zero phone numbers or personal data exposed.'
-        }
-      ];
-
-      log.innerHTML = '';
-      sequence.forEach((item, idx) => {
-        setTimeout(() => {
-          const card = document.getElementById(`rabta-step-${item.step}`);
-          const sub = document.getElementById(`rabta-step-${item.step}-sub`);
-          card.classList.remove('border-white/10', 'bg-white/[0.03]');
-          if (item.color === 'emerald') {
-            card.classList.add('border-emerald-400', 'bg-emerald-500/10');
-            sub.className = 'font-mono text-[10px] text-emerald-300 mt-1 font-semibold';
-          } else {
-            card.classList.add('border-cyan-400', 'bg-cyan-500/10');
-            sub.className = 'font-mono text-[10px] text-cyan-300 mt-1 font-semibold';
-          }
-          sub.textContent = item.sub;
-
-          const line = document.createElement('div');
-          line.className = item.color === 'emerald' ? 'text-emerald-400 font-semibold' : 'text-cyan-200';
-          line.textContent = item.msg;
-          log.appendChild(line);
-
-          if (idx === sequence.length - 1) {
-            simRunning = false;
-            btn.classList.remove('opacity-60');
-          }
-        }, idx * 520);
-      });
+    function openArticle(key) {
+      const item = contentLibrary[key];
+      if (!item) return;
+      document.getElementById('modalTag').textContent = item.tag;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalBody').innerHTML = item.body;
+      document.getElementById('readerModal').showModal();
     }
 
-    // 6. A.S. LUBRICANT ERP PREVIEW SWITCHER
-    function switchErpPreview(view) {
-      const impactView = document.getElementById('erp-view-impact');
-      const receiptView = document.getElementById('erp-view-receipt');
-      const btnImpact = document.getElementById('erp-btn-impact');
-      const btnReceipt = document.getElementById('erp-btn-receipt');
-
-      if (view === 'impact') {
-        impactView.classList.remove('hidden');
-        receiptView.classList.add('hidden');
-        btnImpact.className = 'px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold transition';
-        btnReceipt.className = 'px-2.5 py-1 rounded-md text-zinc-400 hover:text-white transition';
-      } else {
-        impactView.classList.add('hidden');
-        receiptView.classList.remove('hidden');
-        btnReceipt.className = 'px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold transition';
-        btnImpact.className = 'px-2.5 py-1 rounded-md text-zinc-400 hover:text-white transition';
-      }
+    function openProjectDetail(key) {
+      openArticle(key);
     }
 
-    // 7. INTERACTIVE SYSTEM ARCHITECTURE BLUEPRINT MODAL (SVG Node Graph)
-    const architectures = {
-      rabta: {
-        badge: 'ARCHITECTURE BLUEPRINT • RABTA PLATFORM',
-        title: 'Zero-Knowledge Vehicle Communication & AI LPR Topology',
-        desc: 'Designed so client mobile apps never query raw vehicle owner records directly. Every scan passes through an API Gateway, AI LPR/QR resolver, and cryptographic token broker.',
-        nodes: [
-          {
-            id: 'client',
-            label: 'Mobile Edge Client',
-            sub: 'React Native + Expo',
-            x: 30,
-            tag: 'FRONTEND / EDGE',
-            tech: 'Built with React Native & Expo for cross-platform iOS/Android camera access, instant QR decoding, and low-latency push notifications.',
-            plain: 'Plain English: The mobile app drivers use to scan a QR sticker or snap a license plate photo.'
-          },
-          {
-            id: 'gateway',
-            label: 'FastAPI Gateway',
-            sub: 'Python Async + Auth',
-            x: 235,
-            tag: 'API & SECURITY',
-            tech: 'Asynchronous Python FastAPI server enforcing rate-limiting, JWT authentication, and SHA-256 identity tokenization.',
-            plain: 'Plain English: The security checkpoint that verifies requests and hides personal phone numbers.'
-          },
-          {
-            id: 'ai',
-            label: 'AI LPR & QR Worker',
-            sub: 'Computer Vision + OCR',
-            x: 440,
-            tag: 'AI PIPELINE',
-            tech: 'Computer-vision license plate detection and optical character recognition pipeline normalizing regional plate formats in milliseconds.',
-            plain: 'Plain English: Reads the vehicle number plate automatically from a camera frame.'
-          },
-          {
-            id: 'broker',
-            label: 'WS Relay & Vault',
-            sub: 'WebSockets + Encrypted DB',
-            x: 645,
-            tag: 'REAL-TIME & STORAGE',
-            tech: 'Bidirectional WebSocket session broker paired with an encrypted identity vault to connect caller and vehicle owner without PII leakage.',
-            plain: 'Plain English: Connects the two drivers in real time while keeping both identities private.'
-          }
-        ]
-      },
-      erp: {
-        badge: 'ARCHITECTURE BLUEPRINT • A.S. LUBRICANT & CAPRA ERP',
-        title: 'Enterprise Distribution, Inventory & Automated WhatsApp Billing',
-        desc: 'Engineered to unify stock movement, dealer credit limits, and instant WhatsApp payment receipts into a single transactional database.',
-        nodes: [
-          {
-            id: 'pos',
-            label: 'Billing & Dispatch UI',
-            sub: 'Operator Console',
-            x: 30,
-            tag: 'OPERATIONS UI',
-            tech: 'Streamlined order entry interface supporting multi-brand SKUs (A.S. Lubricant & CAPRA), batch pricing, and instant balance lookups.',
-            plain: 'Plain English: Fast billing screen used by staff to create dealer orders in seconds.'
-          },
-          {
-            id: 'ledger',
-            label: 'Ledger & Credit Engine',
-            sub: 'ACID Transactions',
-            x: 235,
-            tag: 'CORE BUSINESS LOGIC',
-            tech: 'Double-entry style party ledger engine calculating real-time receivables, credit thresholds, and aging balances.',
-            plain: 'Plain English: Automatically updates every customer’s remaining balance with zero math mistakes.'
-          },
-          {
-            id: 'sql',
-            label: 'Relational SQL Store',
-            sub: 'Inventory & Audit DB',
-            x: 440,
-            tag: 'DATA LAYER',
-            tech: 'Normalized relational schema enforcing foreign-key integrity across stock batches, invoices, payments, and historical audits.',
-            plain: 'Plain English: Secure central database storing every product, invoice, and payment history.'
-          },
-          {
-            id: 'whatsapp',
-            label: 'WhatsApp Receipt Bot',
-            sub: 'Automated Dispatch',
-            x: 645,
-            tag: 'CLIENT AUTOMATION',
-            tech: 'Automated invoice formatter and WhatsApp messaging trigger delivering itemized receipts and updated balances immediately upon checkout.',
-            plain: 'Plain English: Automatically sends a clean digital receipt to the customer on WhatsApp.'
-          }
-        ]
-      },
-      sla: {
-        badge: 'OPERATIONS WORKFLOW • TELECOM & ISP INFRASTRUCTURE',
-        title: 'Site Audit, Preventive Maintenance & SLA Compliance Pipeline',
-        desc: 'Field-tested telecom operations framework executed across Jazz Deodar Project sites and Click2Net ISP infrastructure.',
-        nodes: [
-          {
-            id: 'noc',
-            label: 'NOC & SLA Monitor',
-            sub: 'Uptime Telemetry',
-            x: 30,
-            tag: 'MONITORING',
-            tech: 'Continuous link health and site availability tracking aligned with strict telecom Service Level Agreement (SLA) thresholds.',
-            plain: 'Plain English: Watches tower and internet links 24/7 to spot any drop in signal or power.'
-          },
-          {
-            id: 'poc',
-            label: 'PM & Audit Coordinator',
-            sub: 'Dispatch & Triage',
-            x: 235,
-            tag: 'COORDINATION',
-            tech: 'Centralized Point-of-Contact (POC) scheduling preventive maintenance cycles and prioritizing critical fault tickets.',
-            plain: 'Plain English: Assigns the right engineers and checklists before minor issues cause downtime.'
-          },
-          {
-            id: 'field',
-            label: 'Field Engineering Ops',
-            sub: 'Routers & Site Hardware',
-            x: 440,
-            tag: 'INFRASTRUCTURE',
-            tech: 'On-site router configuration, power/link diagnostics, and physical hardware verification across distributed regional sites.',
-            plain: 'Plain English: Hands-on technicians fixing routers, links, and site equipment in the field.'
-          },
-          {
-            id: 'audit',
-            label: 'SLA Compliance Signoff',
-            sub: '99.4% Uptime Verified',
-            x: 645,
-            tag: 'VERIFICATION',
-            tech: 'Structured post-maintenance audit reporting ensuring full contractual SLA compliance and zero recurring faults.',
-            plain: 'Plain English: Final verification report proving the network meets enterprise uptime standards.'
-          }
-        ]
-      }
-    };
-
-    let currentArchData = null;
-
-    function openArchitectureModal(key) {
-      const data = architectures[key];
-      if (!data) return;
-      currentArchData = data;
-
-      document.getElementById('arch-modal-badge').textContent = data.badge;
-      document.getElementById('arch-modal-title').textContent = data.title;
-      document.getElementById('arch-modal-desc').textContent = data.desc;
-
-      // Render Interactive SVG Topology
-      const svgHtml = `
-        <svg viewBox="0 0 830 145" class="w-full min-w-[640px] h-auto select-none">
-          <!-- Animated Data Flow Connectors -->
-          <line x1="185" y1="72" x2="235" y2="72" stroke="#22d3ee" stroke-width="2" class="animate-packet" />
-          <line x1="390" y1="72" x2="440" y2="72" stroke="#22d3ee" stroke-width="2" class="animate-packet" />
-          <line x1="595" y1="72" x2="645" y2="72" stroke="#10b981" stroke-width="2" class="animate-packet" />
-
-          ${data.nodes.map((n, idx) => `
-            <g onclick="selectArchNode(${idx})" class="cursor-pointer group">
-              <rect id="arch-node-rect-${idx}" x="${n.x}" y="22" width="155" height="100" rx="12"
-                fill="${idx === 0 ? 'rgba(6, 182, 212, 0.14)' : '#0f121a'}"
-                stroke="${idx === 0 ? '#22d3ee' : 'rgba(255,255,255,0.16)'}"
-                stroke-width="1.5" />
-              <text x="${n.x + 14}" y="46" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">0${idx + 1}</text>
-              <text x="${n.x + 14}" y="70" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">${n.label}</text>
-              <text x="${n.x + 14}" y="92" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">${n.sub}</text>
-              <text x="${n.x + 14}" y="110" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9">Click to inspect →</text>
-            </g>
-          `).join('')}
-        </svg>
-      `;
-
-      document.getElementById('arch-svg-container').innerHTML = svgHtml;
-      selectArchNode(0);
-
-      const modal = document.getElementById('arch-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+    function openScoper() {
+      document.getElementById('scoperModal').showModal();
     }
 
-    function selectArchNode(index) {
-      if (!currentArchData) return;
-      const node = currentArchData.nodes[index];
-      currentArchData.nodes.forEach((_, idx) => {
-        const rect = document.getElementById(`arch-node-rect-${idx}`);
-        if (rect) {
-          rect.setAttribute('fill', idx === index ? 'rgba(6, 182, 212, 0.16)' : '#0f121a');
-          rect.setAttribute('stroke', idx === index ? '#22d3ee' : 'rgba(255,255,255,0.16)');
-        }
-      });
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const msg = document.getElementById('contactMsg').value.trim();
+      const status = document.getElementById('contactStatus');
+      status.classList.remove('hidden');
 
-      document.getElementById('node-inspector-title').textContent = `NODE 0${index + 1}: ${node.label} (${node.sub})`;
-      document.getElementById('node-inspector-tag').textContent = node.tag;
-      document.getElementById('node-inspector-tech').textContent = node.tech;
-      document.getElementById('node-inspector-plain').textContent = node.plain;
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\n\nMessage:\n${msg}`);
+      window.location.href = `mailto:hello@sumairali.dev?subject=${subject}&body=${body}`;
     }
 
-    function closeArchitectureModal() {
-      const modal = document.getElementById('arch-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
+    function sendScopedBrief() {
+      const type = document.getElementById('scopeType').value;
+      const goal = document.getElementById('scopeGoal').value.trim() || 'Not specified yet';
+      const subject = encodeURIComponent(`Project Scope: ${type}`);
+      const body = encodeURIComponent(`Hi Sumair,\n\nI'd like to discuss a software build:\n- System Type: ${type}\n- Primary Goal: ${goal}\n\nBest regards,`);
+      document.getElementById('scoperModal').close();
+      window.location.href = `mailto:hello@sumairali.dev?subject=${subject}&body=${body}`;
     }
-
-    document.getElementById('arch-modal').addEventListener('click', e => {
-      if (e.target.id === 'arch-modal') closeArchitectureModal();
-    });
-
-    // 8. CLIENT SOFTWARE SCOPING & PROPOSAL GENERATOR
-    let selectedScopeType = 'ERP / Inventory & Billing';
-    const selectedModules = new Set(['Automated WhatsApp Invoices', 'Customer Credit & Ledger Tracking']);
-
-    const stackRecommendations = {
-      'ERP / Inventory & Billing': 'Python (FastAPI) + Relational SQL Ledger Engine + Automated WhatsApp Cloud Receipts',
-      'Mobile App (iOS & Android)': 'React Native (Expo) + FastAPI Backend + Real-Time WebSockets & Push Engine',
-      'AI / Automation': 'Python AI Vision / OCR Worker + FastAPI Microservice + Encrypted Data Pipeline',
-      'Full-Stack Web Platform': 'Modern Responsive Web Frontend + Python FastAPI + PostgreSQL / SQL Cloud Store',
-      'Network & IT Infrastructure': 'Enterprise Router/Firewall Architecture + Automated SLA Health Monitoring & Audit Logs'
-    };
-
-    document.querySelectorAll('.scope-type-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedScopeType = btn.dataset.scopeType;
-        document.querySelectorAll('.scope-type-btn').forEach(b => {
-          b.className = 'scope-type-btn p-3 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition' +
-            (b.classList.contains('col-span-2') ? ' col-span-2 sm:col-span-2' : '');
-        });
-        btn.className = 'scope-type-btn active p-3 rounded-xl border border-cyan-400/60 bg-cyan-500/15 text-left transition' +
-          (btn.classList.contains('col-span-2') ? ' col-span-2 sm:col-span-2' : '');
-        updateProposalPreview();
-      });
-    });
-
-    document.querySelectorAll('.module-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        const mod = pill.dataset.module;
-        if (selectedModules.has(mod)) {
-          selectedModules.delete(mod);
-          pill.className = 'module-pill px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white font-mono text-xs transition';
-          pill.textContent = `+ ${mod}`;
-        } else {
-          selectedModules.add(mod);
-          pill.className = 'module-pill active px-3 py-1.5 rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-200 font-mono text-xs transition';
-          pill.textContent = `✓ ${mod}`;
-        }
-        updateProposalPreview();
-      });
-    });
-
-    function buildProposalString() {
-      const timeline = document.getElementById('scope-timeline').value;
-      const deploy = document.getElementById('scope-deploy').value;
-      const clientName = document.getElementById('client-name').value.trim() || '[Your Name / Company]';
-      const notes = document.getElementById('client-notes').value.trim();
-      const recStack = stackRecommendations[selectedScopeType];
-      const modsList = selectedModules.size > 0 ? Array.from(selectedModules).join(', ') : 'Standard Core Modules';
-
-      return `Hello Sumair Ali, I would like to commission a custom software system.
-
-• Client / Company: ${clientName}
-• System Category: ${selectedScopeType}
-• Required Modules: ${modsList}
-• Target Timeline: ${timeline}
-• Deployment Target: ${deploy}
-• Recommended Stack: ${recStack}${notes ? `\n• Additional Notes: ${notes}` : ''}`;
-    }
-
-    function updateProposalPreview() {
-      document.getElementById('recommended-stack-text').textContent = stackRecommendations[selectedScopeType];
-      document.getElementById('proposal-preview-box').textContent = buildProposalString();
-    }
-    updateProposalPreview();
-
-    function copyGeneratedBrief() {
-      copyDirect(buildProposalString(), 'Project Brief Copied');
-    }
-
-    function dispatchProposal(channel) {
-      const clientName = document.getElementById('client-name').value.trim();
-      if (!clientName) {
-        document.getElementById('client-name').focus();
-        showToast('Enter Your Name / Company', 'Please add your name or company before dispatching.');
-        return;
-      }
-      const msg = buildProposalString();
-      if (channel === 'whatsapp') {
-        window.open(`https://wa.me/923211229636?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-        showToast('Launching WhatsApp', 'Structured brief ready to send to +92 321 1229636.');
-      } else {
-        const subject = `Custom Software Project Inquiry: ${selectedScopeType} — ${clientName}`;
-        window.location.href = `mailto:sumairali20125@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-        showToast('Opening Email Client', 'Proposal brief formatted for sumairali20125@gmail.com.');
-      }
-    }
-
-    // 9. COMMAND PALETTE (⌘K / Ctrl+K)
-    const commands = [
-      { title: 'Inspect RABTA Architecture & Simulator', sub: 'AI LPR + Zero-Knowledge Mobile Comms', icon: 'cpu', action: () => openArchitectureModal('rabta') },
-      { title: 'Inspect A.S. Lubricant & CAPRA ERP Blueprint', sub: 'Production Inventory, Ledgers & WhatsApp Billing', icon: 'database', action: () => openArchitectureModal('erp') },
-      { title: 'Inspect Telecom SLA & Network Operations', sub: 'Jazz Deodar Project & Click2Net Infrastructure', icon: 'network', action: () => openArchitectureModal('sla') },
-      { title: 'Switch to Recruiter / Technical Deep-Dive Mode', sub: 'Highlight protocols, stack & SLA metrics', icon: 'terminal', action: () => setAudienceMode('tech') },
-      { title: 'Switch to Business Client / ROI Mode', sub: 'Highlight business outcomes & automation ROI', icon: 'briefcase', action: () => setAudienceMode('client') },
-      { title: 'Launch Custom Software Scoper', sub: 'Configure modules & send project brief', icon: 'sliders', action: () => { location.hash = '#scoper'; } },
-      { title: 'Jump to Verified Career Timeline', sub: 'AS Lubricants, Hitech Networks, Click2Net, YMUN', icon: 'history', action: () => { location.hash = '#experience'; } },
-      { title: 'Copy Direct WhatsApp / Phone (+92 321 1229636)', sub: 'Instant clipboard copy', icon: 'phone', action: () => copyDirect('+92 321 1229636', 'Phone Number Copied') },
-      { title: 'Copy Official Email (sumairali20125@gmail.com)', sub: 'Instant clipboard copy', icon: 'mail', action: () => copyDirect('sumairali20125@gmail.com', 'Email Copied') }
-    ];
-
-    const cmdPalette = document.getElementById('cmd-palette');
-    const cmdInput = document.getElementById('cmd-input');
-    const cmdList = document.getElementById('cmd-list');
-
-    function renderCommands(filter = '') {
-      const q = filter.toLowerCase();
-      const filtered = commands.filter(c => c.title.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q));
-      cmdList.innerHTML = filtered.length ? filtered.map((c, i) => `
-        <button onclick="executeCommand(${commands.indexOf(c)})" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/[0.07] text-left transition group">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-cyan-400 group-hover:border-cyan-400/40">
-              <i data-lucide="${c.icon}" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <div class="text-xs sm:text-sm font-semibold text-white">${c.title}</div>
-              <div class="font-mono text-[11px] text-zinc-400">${c.sub}</div>
-            </div>
-          </div>
-          <i data-lucide="corner-down-left" class="w-3.5 h-3.5 text-zinc-600 group-hover:text-cyan-400"></i>
-        </button>
-      `).join('') : `<div class="p-6 text-center font-mono text-xs text-zinc-500">No matching commands found.</div>`;
-      lucide.createIcons();
-    }
-
-    function openCommandPalette() {
-      cmdPalette.classList.remove('hidden');
-      cmdPalette.classList.add('flex');
-      cmdInput.value = '';
-      renderCommands('');
-      setTimeout(() => cmdInput.focus(), 40);
-    }
-
-    function closeCommandPalette() {
-      cmdPalette.classList.add('hidden');
-      cmdPalette.classList.remove('flex');
-    }
-
-    function executeCommand(idx) {
-      closeCommandPalette();
-      commands[idx].action();
-    }
-
-    cmdInput.addEventListener('input', e => renderCommands(e.target.value));
-    cmdPalette.addEventListener('click', e => {
-      if (e.target === cmdPalette) closeCommandPalette();
-    });
-
-    document.addEventListener('keydown', e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        cmdPalette.classList.contains('hidden') ? openCommandPalette() : closeCommandPalette();
-      } else if (e.key === 'Escape') {
-        closeCommandPalette();
-        closeArchitectureModal();
-      }
-    });
   </script>
 </body>
 </html>
