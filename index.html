@@ -174,11 +174,21 @@
       
       <!-- Identity Monogram & Status -->
       <div class="flex items-center gap-4">
-        <a href="#top" class="flex items-center gap-2.5 group">
-          <div class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/15 flex items-center justify-center font-mono font-bold text-xs text-white group-hover:border-cyan-400/60 group-hover:text-cyan-300 transition">
-            SA
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="relative w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400/60 via-white/20 to-emerald-400/60 group-hover:from-cyan-400 group-hover:to-emerald-400 transition shrink-0">
+            <img src="profile.jpg" alt="Sumair Ali" class="w-full h-full object-cover object-top rounded-full bg-[#0b0c10]" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
+            <div class="hidden w-full h-full rounded-full bg-[#0b0c10] items-center justify-center font-mono font-bold text-xs text-white">
+              SA
+            </div>
+            <span class="absolute bottom-0 right-0 flex h-3 w-3" title="Available for Projects">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-[#050507]"></span>
+            </span>
           </div>
-          <span class="font-semibold text-sm tracking-tight text-white">Sumair Ali</span>
+          <div class="flex flex-col">
+            <span class="font-semibold text-sm tracking-tight text-white leading-none">Sumair Ali</span>
+            <span class="font-mono text-[10px] text-emerald-400 mt-1">Available for Projects</span>
+          </div>
         </a>
 
         <!-- Live Availability Status Pill -->
@@ -187,7 +197,7 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
           </span>
-          <span>AVAILABLE FOR ENTERPRISE SYSTEMS &amp; GLOBAL ROLES • SUKKUR, PK</span>
+          <span>ENTERPRISE SYSTEMS &amp; GLOBAL ROLES • SUKKUR, PK</span>
         </div>
       </div>
 
@@ -751,8 +761,43 @@
         <!-- Right 5 Cols: Education, Honors & Languages -->
         <div class="lg:col-span-5 space-y-8">
           <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">// 04 — CREDENTIALS &amp; HONORS</span>
-            <h2 class="text-3xl font-bold tracking-tight text-white">Education &amp; Recognition</h2>
+            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 block mb-2">// 04 — PRINCIPAL PROFILE &amp; CREDENTIALS</span>
+            <h2 class="text-3xl font-bold tracking-tight text-white">Identity, Education &amp; Recognition</h2>
+          </div>
+
+          <!-- Executive Framed Portrait & Engineering Base Card -->
+          <div class="spotlight-card rounded-2xl p-5 flex flex-col sm:flex-row items-center sm:items-start gap-5 border-cyan-500/25">
+            <div class="relative w-[220px] sm:w-[155px] h-[240px] sm:h-[185px] rounded-xl overflow-hidden border border-white/15 bg-[#07080c] shrink-0 shadow-xl">
+              <img src="profile.jpg" alt="Sumair Ali — Principal Systems & Full-Stack Architect" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
+              <div class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-cyan-500/10 to-emerald-500/10 text-center p-3">
+                <span class="font-mono text-2xl font-bold text-white tracking-wider">SA</span>
+                <span class="font-mono text-[10px] text-cyan-400 mt-1">SUMAIR ALI</span>
+              </div>
+              <div class="absolute bottom-2 left-2 right-2 px-2 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/10 flex items-center justify-between">
+                <span class="font-mono text-[9px] text-emerald-400 font-semibold">● VERIFIED</span>
+                <span class="font-mono text-[9px] text-zinc-300">PK-SUK</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-center sm:text-left">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-400">Principal Systems &amp; Full-Stack Architect</span>
+                <h3 class="text-lg font-bold text-white mt-0.5">Sumair Ali</h3>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                Bridging production software engineering (AI LPR, WebSockets, Enterprise ERP) with field-proven telecom &amp; ISP infrastructure reliability.
+              </p>
+              <div class="space-y-1.5 pt-1 font-mono text-[11px] text-zinc-300">
+                <div class="flex items-center justify-center sm:justify-start gap-2">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+                  <span>Sukkur 65200, Sindh, Pakistan</span>
+                </div>
+                <div class="flex items-center justify-center sm:justify-start gap-2">
+                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                  <span>BS IT — SALU Khairpur (2027)</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Education Cards -->
